@@ -1,13 +1,22 @@
 # Computer Science Atlas
 
-Short, interactive computer science courses, with a guide to what to learn first.
+Courses in computer science and the math and physics behind it, with a guide
+to what to learn first.
 
-The [course catalog](./index.html) covers computer organization,
-operating systems, database systems, and distributed systems. The
-[learning map](./index.html#learning-map) shows where to start and what to read next,
-with all courses on a single tech tree and future courses marked as planned.
-Select **Open learning map** on the homepage. Follow the arrows from top to
-bottom. Drag, swipe, or use the arrow keys to pan. Use the mouse wheel or
+The [homepage](./index.html) lists every course. Each course page has a
+description, a chapter list and a **Learning map** button. The map shows the
+courses that lead to that one, from top to bottom. Select a course on the map to
+open its page. Drag, swipe, or use the arrow keys to pan. Use the mouse wheel or
 press `+` or `-` with the map focused to zoom.
-Each course page lists recommended courses under **Learn first** and optional
-material under **Helpful background**.
+
+## Changing courses
+
+The [course plan](./docs/courses.md) links to one file per course, in
+`docs/courses`. After changing those files, update the site with:
+
+```powershell
+pwsh docs/update-app.ps1
+```
+
+This writes `shared/courses.js`. A new course also needs an icon in
+`shared/catalog.js`.

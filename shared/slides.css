@@ -31,8 +31,9 @@ main { padding:40px 0 }
 .course-index > p { max-width:44rem; text-wrap:pretty }
 .course-index h2#chapters { margin-top:36px; font-size:20px }
 .course-cover { background:radial-gradient(#2b354b .85px,transparent 1px) center/16px 16px,#111827 }
-.course-hero { display:grid; justify-items:start; gap:20px }
+.course-hero:not([hidden]) { display:grid; justify-items:start; gap:20px }
 .course-hero svg { order:-1; width:56px; height:56px; padding:9px; border-radius:8px; background:color-mix(in srgb,var(--blue) 14%,transparent) }
+.course-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px }
 .course-preparation { margin-top:24px; padding-top:16px; border-top:1px solid var(--line) }
 .course-preparation h3 { margin:0; font-size:16px; font-weight:600 }
 .course-preparation p { margin:4px 0 0 }
@@ -51,6 +52,7 @@ main { padding:40px 0 }
 :is(.course-info small,.chapter-list a)::after,#back::before,#previous-chapter::before,#next::after,#next-chapter::after,#play::before { content:""; display:inline-block; width:18px; height:18px; flex:none; background:currentColor; -webkit-mask:var(--icon-chevron) center/contain no-repeat; mask:var(--icon-chevron) center/contain no-repeat; vertical-align:-4px }
 .course-info small::after,.chapter-list a::after { color:var(--blue) }
 .chapter-list a { display:grid; grid-template-columns:auto 1fr auto; align-items:center; column-gap:18px; padding:15px 18px }
+.chapter { display:flex; align-items:center; gap:18px; padding:10px 18px; border:1px solid var(--line); border-radius:12px }
 .chapter-list strong,.chapter-description { grid-column:2 }
 .chapter-list strong { font-weight:600 }
 .chapter-list a::after { grid-area:1 / 3 / span 2 }
@@ -75,38 +77,32 @@ main { padding:40px 0 }
 }
 :root.map-modal-active { overflow:hidden; scrollbar-gutter:auto; padding-inline-end:var(--map-page-gutter) }
 .map-dialog-heading { display:grid; grid-template:"title controls close" / auto 1fr auto; align-items:center; gap:6px 16px }
-.map-dialog-heading > h2 { grid-area:title; font-size:clamp(20px,3vw,26px) }
+.map-dialog-heading h2 { font-size:clamp(20px,3vw,26px) }
 .map-dialog-heading > form { grid-area:close; justify-self:end }
-.map-dialog-heading .map-controls { grid-area:controls; display:flex; flex-wrap:wrap; justify-content:center; gap:2px 16px; margin:0; color:var(--muted); font-size:13px }
+.map-dialog-heading .map-controls:not([hidden]) { grid-area:controls; display:flex; flex-wrap:wrap; justify-content:center; gap:2px 16px; margin:0; color:var(--muted); font-size:13px }
 @media(max-width:600px) {
   .map-dialog-heading { grid-template:"title close" "controls controls" / minmax(0,1fr) auto; row-gap:8px }
   .map-dialog-heading .map-controls { justify-content:flex-start }
 }
 .course-index .catalog-title { margin-top:36px }
-.icon-library { position:absolute; width:0; height:0 }
 .map-viewport { flex:1; min-height:min(220px,40dvh); margin-top:12px; overflow:auto; overflow-anchor:none; scrollbar-width:none; border:1px solid var(--line); border-radius:12px; background:#090e17 }
 .map-viewport:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
 .map-viewport.can-drag { cursor:grab }
 .map-viewport.is-dragging,.map-viewport.is-dragging a { cursor:grabbing; user-select:none }
-.map-world {
-  --map-grid-step:22px;
-  position:relative; isolation:isolate; display:grid; width:max-content;
-  grid-template:repeat(9,calc(8 * var(--map-grid-step))) / repeat(7,calc(10 * var(--map-grid-step)));
-  padding:0 calc(var(--map-grid-step) / 2) calc(var(--map-grid-step) / 2);
-  background:radial-gradient(#212b3c 1px,transparent 1.5px) 0 calc(var(--map-grid-step) / -2)/var(--map-grid-step) var(--map-grid-step);
-}
-.map-wires { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; color:#7d8ba5 }
-.map-wires > path { fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; marker-end:url(#map-tip) }
-.map-wires marker path { fill:currentColor }
-.map-nodes { display:contents }
-.map-node { --wire-turn:.5; grid-area:var(--rank) / var(--lane); place-self:center; width:calc(8 * var(--map-grid-step)); list-style:none; scroll-margin:20px }
-.map-node:target { outline:2px solid var(--blue); outline-offset:4px; border-radius:8px }
-.map-course { --accent:var(--blue); display:grid; grid-template-columns:30px minmax(0,1fr); align-content:center; align-items:center; gap:4px 8px; min-height:calc(4 * var(--map-grid-step)); padding:8px; color:var(--ink); text-decoration:none; border:1px solid #68768e; border-radius:8px; background:#263248 }
-.map-course .icon { --blue:var(--accent); grid-row:1 / span 2; width:24px; height:24px }
-.map-course strong { font-size:14px; line-height:1.2 }
-.map-course span { grid-column:2; color:#e0e7f7; font-size:12px; line-height:1.3 }
-.map-course small { grid-column:2; color:#e0e7f7; font-size:10px; line-height:1.15 }
-a.map-course small { color:#b0f6d8 }
+.map-dialog-heading h2 { grid-area:title }
+.course-index .map-summary { max-width:none; margin-top:10px }
+.map-world { position:relative; isolation:isolate; margin:auto }
+.map-wires { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; color:#8794ae }
+.map-wires g path { fill:none; stroke:currentColor; stroke-width:1.75 }
+.map-wires .map-arrow { marker-end:url(#map-tip) }
+.map-wires :is(marker path,circle) { fill:currentColor }
+.map-nodes { margin:0; padding:0; list-style:none }
+.map-node { position:absolute; display:grid; overflow:hidden; border:1px solid color-mix(in srgb,var(--blue) 60%,#263248); border-radius:8px; background:color-mix(in srgb,var(--blue) 14%,#172033) }
+.map-node:has(:focus-visible) { outline:3px solid var(--blue); outline-offset:3px }
+.map-node .map-course { display:grid; place-items:center; padding:4px 10px; color:var(--ink); font-size:14px; font-weight:600; line-height:1.25; text-align:center; text-decoration:none }
+.map-node :focus-visible { outline:none }
+.map-goal { border-color:var(--blue); background:var(--blue) }
+.map-goal .map-course { color:var(--paper); cursor:default }
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 .tag { color:var(--blue); text-align:center }
 #story { font-size:clamp(16px,1.25vw,17.5px); line-height:1.65 }
@@ -123,14 +119,13 @@ a.primary { background:var(--blue); border-color:var(--blue); color:var(--paper)
 @media(hover:hover) {
   .course-brand:hover { color:var(--blue) }
   :is(.course-grid a,.chapter-list a):hover { background:#1b2437; border-color:#827ca4; box-shadow:0 0 0 1px #827ca4 }
-  a.map-course:hover { background:#303e56; border-color:#8c9bb3 }
+  .map-node:has(a:hover) { border-color:var(--blue); background:color-mix(in srgb,var(--blue) 24%,#172033) }
   .primary:not(:disabled):hover { background:#c3b7ff; border-color:#c3b7ff }
   #back:hover,.chapter-index-link:hover,.previous-chapter:hover,.secondary:hover { background:#181e30; border-color:#827ca4 }
   nav button:hover::before { background:#9187cc }
 }
 .course-brand:active { opacity:.8 }
-:is(.course-grid a,.chapter-list a):active { background:#131b2b }
-a.map-course:active { background:#202b3e }
+:is(.course-grid a,.chapter-list a):active,.map-node:has(a:active) { background:#131b2b }
 button:disabled { opacity:.4; cursor:default }
 aside { background:#171f30; border:1px solid var(--line); border-radius:12px; overflow:hidden }
 #play { margin-top:22px; padding:12px 20px; font-size:16px; min-width:200px }
@@ -166,7 +161,7 @@ nav button[aria-current]::before { background:var(--blue) }
   .course-brand { transition:opacity .14s ease-out }
   .course-brand:active { transition-duration:.08s }
   ::view-transition-group(*) { animation-duration:.15s }
-  :is(.course-grid a,.chapter-list a,a.map-course) { transition:background-color .12s,border-color .12s,box-shadow .12s }
+  :is(.course-grid a,.chapter-list a,.map-node) { transition:background-color .12s,border-color .12s,box-shadow .12s }
   .mouth { transition:transform .45s ease-in-out }
   .worry { transition:opacity .4s ease-in }
   :is(button:not(:disabled),a.primary,.chapter-index-link,.previous-chapter) { transition:background-color .2s,color .2s,border-color .2s,transform .14s ease-out,box-shadow .14s ease-out }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course chapters</title>
+<link rel="stylesheet" href="shared/slides.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="shared/page-transitions.js"></script>
+<header>
+  <h1><a class="course-brand" href="index.html">
+    <img src="favicon.svg" width="32" height="32" alt="">
+    Computer Science Atlas
+  </a></h1>
+  <a class="chapter-index-link" href="index.html">All courses</a>
+</header>
+<main class="course-index">
+  <p id="course-missing">This course page couldn’t be shown. <a href="index.html">See all courses</a>.</p>
+  <div id="course" class="course-hero" hidden>
+    <div>
+      <h2 id="course-name"></h2>
+      <p id="course-useful"></p>
+      <div class="course-actions">
+        <button id="learning-map" class="primary" type="button" aria-haspopup="dialog" aria-controls="map-dialog">Learning map</button>
+      </div>
+      <section class="course-preparation" aria-label="About this course">
+        <h3>Learn first</h3>
+        <p id="course-prerequisites"></p>
+        <h3>By the end you can</h3>
+        <p id="course-outcome"></p>
+        <h3>History</h3>
+        <p id="course-history"></p>
+      </section>
+    </div>
+  </div>
+  <h2 id="chapters" tabindex="-1" hidden>Chapters</h2>
+  <ol id="chapter-list" class="chapter-list" role="list" aria-labelledby="chapters"></ol>
+  <dialog id="map-dialog" class="map-dialog" aria-labelledby="map-title">
+    <div class="map-dialog-heading">
+      <h2 id="map-title"></h2>
+      <p class="map-controls" id="map-controls">
+        <span>Pan: drag, swipe, or arrow keys</span>
+        <span>Zoom: wheel or <kbd>+</kbd> / <kbd>-</kbd></span>
+      </p>
+      <form method="dialog">
+        <button class="secondary" type="submit" autofocus>Close</button>
+      </form>
+    </div>
+    <p id="map-summary" class="map-summary" aria-live="polite"></p>
+    <div id="course-graph" class="map-viewport" role="region" aria-describedby="map-controls" tabindex="0">
+      <div class="map-world">
+        <svg class="map-wires" aria-hidden="true">
+          <defs><marker id="map-tip" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8z"/></marker></defs>
+          <g></g>
+        </svg>
+        <ul class="map-nodes" aria-label="Courses, in the order to take them" role="list"></ul>
+      </div>
+    </div>
+  </dialog>
+  <script src="shared/courses.js"></script>
+  <script src="shared/catalog.js"></script>
+  <script src="shared/learning-map.js"></script>
+  <script src="shared/course-page.js"></script>
+</main>
+</html>
