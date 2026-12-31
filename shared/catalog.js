@@ -170,6 +170,7 @@ const courseIcons = {
   'Topology': '<ellipse cx="16" cy="16" rx="13.5" ry="9.5"/><path class="line" d="M9.5 14c3 4.5 10 4.5 13 0M11.5 16c2.7-2.5 6.3-2.5 9 0"/>',
   'Trigonometry': '<circle class="line" cx="16" cy="16" r="12.5"/><path d="M16 16 24.8 7.2V16z"/><path class="line" d="M3.5 16h25"/>',
   'Type theory': '<path class="line" d="M7 5h2.5c2.5 0 3.5 2 4.5 5l6 14c1 2.5 2 3 5 3M15.5 13.5 8 27"/>',
+  'Unsupervised learning': '<path class="line" d="M5 28V19h7v9M8.5 19V12h11v5M16 28V17h7v11M14 12V5h13v23"/>',
   'Vector calculus': '<path class="line" d="M8 6h12m-3-3 3 3-3 3M26 8v12m3-3-3 3-3-3M24 26H12m3 3-3-3 3-3M6 24V12m-3 3 3-3 3 3"/>',
   'Virtual reality': '<path class="line" d="M7 9c3-6 15-6 18 0"/><path d="M5.5 9h21A2.5 2.5 0 0 1 29 11.5v9a2.5 2.5 0 0 1-2.5 2.5H21l-2.5-4h-5L11 23H5.5A2.5 2.5 0 0 1 3 20.5v-9A2.5 2.5 0 0 1 5.5 9z"/>',
   'Waves': '<path class="line" d="M3 9c3-5 5.5-5 8.5 0s5.5 5 8.5 0 5.5-5 8.5 0M3 16c3-5 5.5-5 8.5 0s5.5 5 8.5 0 5.5-5 8.5 0M3 23c3-5 5.5-5 8.5 0s5.5 5 8.5 0 5.5-5 8.5 0"/>',
