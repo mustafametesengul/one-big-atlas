@@ -11,12 +11,6 @@ press `+` or `-` with the map focused to zoom.
 
 ## Changing courses
 
-The [course plan](./docs/courses.md) links to one file per course, in
-`docs/courses`. After changing those files, update the site with:
-
-```powershell
-pwsh docs/update-app.ps1
-```
-
-This writes `shared/courses.js`. A new course also needs an icon in
-`shared/catalog.js`.
+Read the [course rules](./rules.html) before adding or changing a course. All
+courses are in [shared/courses.js](./shared/courses.js). A new course also needs
+an icon in [shared/catalog.js](./shared/catalog.js).

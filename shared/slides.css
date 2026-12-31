@@ -38,6 +38,9 @@ main { padding:40px 0 }
 .course-preparation h3 { margin:0; font-size:16px; font-weight:600 }
 .course-preparation p { margin:4px 0 0 }
 .course-preparation p + h3 { margin-top:14px }
+.course-rules h3 { margin:28px 0 0; font-size:20px; font-weight:600 }
+.course-rules ul { max-width:44rem; margin:10px 0 0; padding-left:1.25em; color:var(--muted) }
+.course-rules li + li { margin-top:8px }
 .course-grid,.chapter-list { display:grid; gap:16px; list-style:none; margin:26px 0 0; padding:0 }
 .chapter-list { margin-top:16px; gap:10px }
 .course-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
