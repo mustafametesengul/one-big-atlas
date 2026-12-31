@@ -240,7 +240,7 @@ function setUpLearningMap(course) {
   // when there are too many. Returns the ways to do that, best looking first.
   function portOptions(to) {
     const sources = to.above.toSorted((a, b) => a.x - b.x);
-    if (sources.length === 1) return [new Map([[sources[0], to.x]])];
+    if (!to.real) return [new Map([[sources[0], to.x]])];
     const sides = 2 * sidePorts + 1;
     const shared = Math.max(0, sources.length - sides);
     let options = [[]];
@@ -312,12 +312,13 @@ function setUpLearningMap(course) {
         const before = to.ports;
         to.ports = ports;
         const { cost } = assignTracks(row);
-        if (cost < best) best = cost;
+        // A line on its own only leaves the middle if it would be misread there, not to save a crossing.
+        if (cost + (to.above.length > 1 ? 0 : 999) < best) best = cost;
         else to.ports = before;
       }
     }
-    // Lines that come down side by side need one more track to merge on.
-    for (const { to } of targets) to.merges = new Set(to.ports.values()).size > 1;
+    // Lines that come down beside the middle need one more track to reach it.
+    for (const { to } of targets) to.merges = [...to.ports.values()].some(port => port !== to.x);
     const { tracks, cost } = assignTracks(row);
     return { tracks: tracks + targets.some(({ to }) => to.merges), cost };
   }
@@ -376,6 +377,7 @@ function setUpLearningMap(course) {
       const rest = joins ? `M${port} ${y}` : start;
       if (!to.merges || port === to.x) return [...before, arrow(`${rest}V${to.top}`)];
       const mergeY = to.top - lane;
+      if (to.above.length === 1) return [arrow(`${rest}V${mergeY}H${to.x}V${to.top}`)];
       return [...before, arrow(`${rest}V${mergeY}H${to.x}`), arrow(`M${to.x} ${mergeY}V${to.top}`)];
     });
     // A dot marks where a line splits, to tell it apart from two lines crossing.
