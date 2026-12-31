@@ -10,7 +10,7 @@ function setUpLearningMap(course) {
   const wires = board.querySelector('.map-wires g');
   const nodeList = board.querySelector('.map-nodes');
 
-  // Boxes are 16 by 8 units. Arrows run along every fourth unit and meet boxes there.
+  // Boxes are 16 by 8 units. Arrows run along every fourth unit.
   const unit = 10;
   const card = { width: 16 * unit, height: 8 * unit };
   const lane = 4 * unit;
@@ -235,11 +235,12 @@ function setUpLearningMap(course) {
     return x;
   }
 
-  // Arrows into the same course end side by side, in the order they come from, and share a port only when
-  // there are too many. Returns the ways to do that, best looking first.
+  // Lines into the same course become one arrow. They can all meet right above its middle, or come down side
+  // by side, in the order they come from, and merge just before the box. Side by side, they share a port only
+  // when there are too many. Returns the ways to do that, best looking first.
   function portOptions(to) {
     const sources = to.above.toSorted((a, b) => a.x - b.x);
-    if (!to.real) return [new Map([[sources[0], to.x]])];
+    if (sources.length === 1) return [new Map([[sources[0], to.x]])];
     const sides = 2 * sidePorts + 1;
     const shared = Math.max(0, sources.length - sides);
     let options = [[]];
@@ -247,12 +248,12 @@ function setUpLearningMap(course) {
       options = options.flatMap(ports => Array.from({ length: sides }, (_, index) => [...ports, index - sidePorts]))
         .filter(ports => ports.length < 2 || ports.at(-1) >= ports.at(-2));
     }
-    // An arrow from straight above stays straight, and the others arrive on the side they come from.
+    // A line from straight above stays straight, and the others arrive on the side they come from.
     const looks = ports => ports.reduce((sum, port, index) =>
-      sum + Math.abs(port - Math.sign(sources[index].x - to.x)) + (sources[index].x === to.x && port ? 2 : 0), 0)
-      + (sources.length === 1 && ports[0] ? 2 : 0);
-    return options.filter(ports => ports.length - new Set(ports).size === shared)
-      .sort((a, b) => looks(a) - looks(b))
+      sum + Math.abs(port - Math.sign(sources[index].x - to.x)) + (sources[index].x === to.x && port ? 2 : 0), 0);
+    const apart = options.filter(ports => ports.length - new Set(ports).size === shared)
+      .sort((a, b) => looks(a) - looks(b));
+    return [sources.map(() => 0), ...apart]
       .map(ports => new Map(sources.map((from, index) => [from, to.x + ports[index] * lane])));
   }
 
@@ -269,6 +270,9 @@ function setUpLearningMap(course) {
     const within = (x, net) => x >= net.left && x <= net.right;
     // Lines may only join when the lower one leads nowhere else, so the join can't be misread.
     const costOfEnd = (x, lower) => (!within(x, lower) ? 0 : !lower.ends.includes(x) ? 1 : lower.ends.length > 1 ? 1000 : 0);
+    // Lines that lead only to the same course can meet head-on, at the same height.
+    const meet = (a, b) => a.ends.length === 1 && b.ends.length === 1 && a.ends[0] === b.ends[0]
+      && (a.right === b.left || b.right === a.left);
     const cost = (upper, lower) => (upper.ends.includes(lower.x) ? 1000 : within(lower.x, upper) ? 1 : 0)
       + upper.ends.reduce((sum, x) => sum + costOfEnd(x, lower), 0);
     const total = order => order.reduce((sum, upper, index) =>
@@ -287,12 +291,13 @@ function setUpLearningMap(course) {
     }
     order.forEach((net, index) => {
       const above = order.slice(0, index).filter(other =>
-        other.left <= net.right && net.left <= other.right);
+        other.left <= net.right && net.left <= other.right && !meet(other, net));
       net.track = Math.max(0, ...above.map(other => other.track)) + 1;
     });
     return {
       tracks: Math.max(0, ...nets.map(net => net.track)),
-      cost: total(order) + straight.reduce((sum, { x }) => sum + nets.filter(net => within(x, net)).length, 0),
+      cost: total(order) + straight.reduce((sum, { x }) =>
+        sum + nets.reduce((part, net) => part + costOfEnd(x, net), 0), 0),
     };
   }
 
@@ -311,7 +316,10 @@ function setUpLearningMap(course) {
         else to.ports = before;
       }
     }
-    return assignTracks(row);
+    // Lines that come down side by side need one more track to merge on.
+    for (const { to } of targets) to.merges = new Set(to.ports.values()).size > 1;
+    const { tracks, cost } = assignTracks(row);
+    return { tracks: tracks + targets.some(({ to }) => to.merges), cost };
   }
 
   function layOutWith(goal, seed) {
@@ -355,15 +363,24 @@ function setUpLearningMap(course) {
     if (!from.net) return [];
     const { x, ends, left, right, track } = from.net;
     const y = from.bottom + track * lane;
-    const paths = from.below.map((to, index) => shape('path', {
-      d: `M${x} ${from.bottom}${ends[index] === x ? '' : `V${y}H${ends[index]}`}V${to.real ? to.top : to.bottom}`,
-      ...to.real && { class: 'map-arrow' },
-    }));
-    // A dot marks where lines split or join, to tell it apart from two lines crossing.
-    const joins = from.below.filter((to, index) => to.above.some(other =>
-      to.ports.get(other) === ends[index] && other.net.track < track)).map(to => to.ports.get(from));
+    const line = d => shape('path', { d });
+    const arrow = d => shape('path', { d, class: 'map-arrow' });
+    // An arrowhead marks where a line joins another, so the join can't be read backwards.
+    const paths = from.below.flatMap((to, index) => {
+      const port = ends[index];
+      const start = `M${x} ${from.bottom}${port === x ? '' : `V${y}H${port}`}`;
+      if (!to.real) return [line(`${start}V${to.bottom}`)];
+      const joins = to.above.some(other =>
+        other !== from && to.ports.get(other) === port && other.net.track <= track);
+      const before = joins ? [arrow(start)] : [];
+      const rest = joins ? `M${port} ${y}` : start;
+      if (!to.merges || port === to.x) return [...before, arrow(`${rest}V${to.top}`)];
+      const mergeY = to.top - lane;
+      return [...before, arrow(`${rest}V${mergeY}H${to.x}`), arrow(`M${to.x} ${mergeY}V${to.top}`)];
+    });
+    // A dot marks where a line splits, to tell it apart from two lines crossing.
     const dots = [...new Set([x, ...ends])]
-      .filter(at => joins.includes(at) || (at === x) + ends.includes(at) + (at > left) + (at < right) > 2)
+      .filter(at => (at === x) + ends.includes(at) + (at > left) + (at < right) > 2)
       .map(at => shape('circle', { cx: at, cy: y, r: 3 }));
     return [...paths, ...dots];
   }
