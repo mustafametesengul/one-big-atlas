@@ -410,14 +410,14 @@ function setUpLearningMap(course) {
     return map;
   }
 
-  title.textContent = course;
-  viewport.setAttribute('aria-label', `Path to ${course}`);
+  dialog.querySelector('#map-icon').append(courseIcon(course));
+  title.textContent = `Path to ${course}`;
 
   function showMap() {
     const map = drawMap(course);
     const before = map.items.filter(item => item.real).length - 1;
     summary.textContent = before
-      ? `${before} ${before === 1 ? 'course comes' : 'courses come'} before this one. Select any course to open its page.`
+      ? `${before} ${before === 1 ? 'course comes' : 'courses come'} first. Select one to open its page.`
       : 'You can start here. No earlier course needed.';
     zoom = Math.max(.75, Math.min(1, viewport.clientWidth / map.width, viewport.clientHeight / map.height));
     board.style.zoom = zoom;
@@ -478,6 +478,11 @@ function setUpLearningMap(course) {
     updateDragState();
   }
 
+  function zoomBy(factor) {
+    const box = viewport.getBoundingClientRect();
+    zoomAt(zoom * factor, box.left + box.width / 2, box.top + box.height / 2);
+  }
+
   viewport.addEventListener('wheel', event => {
     if (!event.deltaY || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
@@ -491,9 +496,10 @@ function setUpLearningMap(course) {
     const factor = event.key === '-' ? 1 / 1.2 : event.key === '+' || event.key === '=' ? 1.2 : 1;
     if (factor === 1) return;
     event.preventDefault();
-    const box = viewport.getBoundingClientRect();
-    zoomAt(zoom * factor, box.left + box.width / 2, box.top + box.height / 2);
+    zoomBy(factor);
   });
+  dialog.querySelector('#zoom-in').addEventListener('click', () => zoomBy(1.2));
+  dialog.querySelector('#zoom-out').addEventListener('click', () => zoomBy(1 / 1.2));
 
   viewport.addEventListener('pointerdown', event => {
     suppressClick = false;

@@ -22,8 +22,8 @@ header h1:only-child { grid-area:1 / 1 / -1 / -1 }
 small,.tag,svg text { font: bold 12px/1.4 ui-monospace,Consolas,monospace; letter-spacing:.07em; text-transform:uppercase }
 small { color:var(--muted) }
 a { color:var(--blue) }
-a:focus-visible,button:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
-:is(#story,#chapters):focus { outline:none }
+:is(a,button,input,summary):focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+#story:focus { outline:none }
 main { padding:40px 0 }
 .chapter-deck { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:24px 5.5%; min-height:clamp(480px,72vh,740px) }
 .course-index h2 { margin:0; font-size:clamp(24px,3.5vw,30px); font-weight:600; line-height:1.2; text-wrap:balance }
@@ -34,10 +34,26 @@ main { padding:40px 0 }
 .course-hero:not([hidden]) { display:grid; justify-items:start; gap:20px }
 .course-hero svg { order:-1; width:56px; height:56px; padding:9px; border-radius:8px; background:color-mix(in srgb,var(--blue) 14%,transparent) }
 .course-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px }
-.course-preparation { margin-top:24px; padding-top:16px; border-top:1px solid var(--line) }
+.course-preparation { margin-top:24px }
 .course-preparation h3 { margin:0; font-size:16px; font-weight:600 }
 .course-preparation p { margin:4px 0 0 }
-.course-preparation p + h3 { margin-top:14px }
+.course-preparation :is(p,div) + :is(h3,div) { margin-top:14px }
+.course-question { margin-top:24px; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:#171f30 }
+.course-question h3 { margin:0; font-size:16px; font-weight:600 }
+.course-question p { margin:4px 0 0 }
+.course-index .course-question > p { color:var(--ink) }
+.course-index summary { width:fit-content; margin-top:8px; border-radius:4px; color:var(--blue); cursor:pointer }
+.course-search { display:block; margin-top:24px }
+.course-search label { display:block; margin-bottom:8px; font-weight:600 }
+.course-search input { width:100%; max-width:44rem; padding:12px 16px; border:1px solid #53617a; border-radius:8px; background:#171f30; color:var(--ink); font:17px/1.4 system-ui,sans-serif }
+.course-search input::placeholder { color:var(--muted); opacity:1 }
+.search-summary:empty { display:none }
+.course-index #search-results { margin-top:16px }
+#search-results a { padding-block:12px }
+.chapter-list .chapter-number svg { width:28px; height:28px }
+.area-links { flex-wrap:wrap; justify-content:flex-start; gap:6px 18px; margin-top:20px }
+#course-areas h3 { margin:44px 0 0; font-size:20px; font-weight:600; line-height:1.3; scroll-margin-top:20px }
+#course-areas .course-grid { margin-top:16px }
 .course-rules h3 { margin:28px 0 0; font-size:20px; font-weight:600 }
 .course-rules ul { max-width:44rem; margin:10px 0 0; padding-left:1.25em; color:var(--muted) }
 .course-rules li + li { margin-top:8px }
@@ -59,9 +75,11 @@ main { padding:40px 0 }
 .chapter-list strong,.chapter-description { grid-column:2 }
 .chapter-list strong { font-weight:600 }
 .chapter-list a::after { grid-area:1 / 3 / span 2 }
-.chapter-number { position:relative; grid-row:span 2; display:grid; place-items:center; width:44px; height:44px; border-radius:8px; background:color-mix(in srgb,var(--blue) 14%,transparent); color:var(--blue); font:600 17px ui-monospace,Consolas,monospace }
+.chapter-number { position:relative; flex:none; grid-row:span 2; display:grid; place-items:center; width:44px; height:44px; border-radius:8px; background:color-mix(in srgb,var(--blue) 14%,transparent); color:var(--blue); font:600 17px ui-monospace,Consolas,monospace }
 .chapter-description { color:var(--muted) }
-.map-dialog { flex-direction:column; width:min(1440px,calc(100% - 24px)); height:min(880px,calc(100dvh - 24px)); max-width:none; max-height:none; padding:16px; scrollbar-width:none; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink) }
+.course-index .chapter-terms { margin:2px 0 0; font-size:15px; line-height:1.45 }
+.chapter:target { border-color:var(--blue); background:color-mix(in srgb,var(--blue) 10%,transparent) }
+.map-dialog { flex-direction:column; width:min(1440px,calc(100% - 24px)); height:min(880px,calc(100dvh - 24px)); max-width:none; max-height:none; padding:0; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink) }
 .map-dialog[open] { display:flex }
 .map-dialog::backdrop { background:#050811c9 }
 @media(prefers-reduced-motion:no-preference) {
@@ -79,21 +97,22 @@ main { padding:40px 0 }
   }
 }
 :root.map-modal-active { overflow:hidden; scrollbar-gutter:auto; padding-inline-end:var(--map-page-gutter) }
-.map-dialog-heading { display:grid; grid-template:"title controls close" / auto 1fr auto; align-items:center; gap:6px 16px }
-.map-dialog-heading h2 { font-size:clamp(20px,3vw,26px) }
-.map-dialog-heading > form { grid-area:close; justify-self:end }
-.map-dialog-heading .map-controls:not([hidden]) { grid-area:controls; display:flex; flex-wrap:wrap; justify-content:center; gap:2px 16px; margin:0; color:var(--muted); font-size:13px }
-@media(max-width:600px) {
-  .map-dialog-heading { grid-template:"title close" "controls controls" / minmax(0,1fr) auto; row-gap:8px }
-  .map-dialog-heading .map-controls { justify-content:flex-start }
-}
+.map-heading { display:flex; align-items:center; gap:14px; padding:14px 16px; border-bottom:1px solid var(--line) }
+.map-heading > div { flex:1; min-width:0 }
+.map-heading h2 { font-size:20px }
+.map-heading p { margin:4px 0 0; font-size:15px; line-height:1.4 }
+.map-icon { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:8px; background:color-mix(in srgb,var(--blue) 14%,transparent) }
+.map-icon svg { width:28px; height:28px }
+.icon-button { display:grid; place-items:center; width:40px; height:40px; padding:0 }
+.icon-button .icon { width:20px; height:20px; stroke:currentColor }
 .course-index .catalog-title { margin-top:36px }
-.map-viewport { flex:1; min-height:min(220px,40dvh); margin-top:12px; overflow:auto; overflow-anchor:none; scrollbar-width:none; border:1px solid var(--line); border-radius:12px; background:#090e17 }
-.map-viewport:focus-visible { outline:3px solid var(--blue); outline-offset:3px }
+.map-frame { position:relative; flex:1; min-height:0 }
+.map-viewport { height:100%; overflow:auto; overflow-anchor:none; scrollbar-width:none; background:#090e17 }
+.map-viewport:focus-visible { outline:3px solid var(--blue); outline-offset:-3px }
+.map-zoom { position:absolute; right:16px; bottom:20px; display:grid; gap:12px }
+.map-zoom button { background:#171f30 }
 .map-viewport.can-drag { cursor:grab }
 .map-viewport.is-dragging,.map-viewport.is-dragging a { cursor:grabbing; user-select:none }
-.map-dialog-heading h2 { grid-area:title }
-.course-index .map-summary { max-width:none; margin-top:10px }
 .map-world { position:relative; isolation:isolate; margin:auto }
 .map-wires { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; color:#8794ae }
 .map-wires g path { fill:none; stroke:currentColor; stroke-width:1.75 }
@@ -177,9 +196,9 @@ nav button[aria-current]::before { background:var(--blue) }
   .course-grid { grid-template-columns:minmax(0,1fr) }
 }
 @media(min-width:821px) {
-  .course-index:has(.course-hero) { display:grid; grid-template-columns:1fr 1.25fr; align-items:start; column-gap:64px; row-gap:16px }
+  .course-index:has(.course-hero) { display:grid; grid-template:auto 1fr / 1fr 1.25fr; align-items:start; column-gap:64px; row-gap:16px }
   .course-index h2#chapters { grid-area:1 / 2; margin:0 }
-  .course-hero { grid-area:2 / 1 }
+  .course-hero { grid-area:1 / 1 / span 2 }
   .chapter-list { grid-area:2 / 2; margin:0 }
   .chapter-list a { padding:20px }
 }
@@ -194,6 +213,7 @@ nav button[aria-current]::before { background:var(--blue) }
  main { padding:24px 0 }
  .chapter-list a { column-gap:12px; padding:12px }
  .chapter-number { width:36px; height:36px; font-size:15px }
+ .chapter { gap:12px; padding-inline:12px }
  #story { font-size:16.5px }
  .chapter-deck { grid-template-columns:1fr }
  header { grid-template:"brand chapters" minmax(31px,auto) "title chapters" minmax(37px,auto) / minmax(0,1fr) auto; align-content:start; gap:3px 8px; padding:8px 0 }

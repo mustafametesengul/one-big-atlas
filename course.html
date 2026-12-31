@@ -26,38 +26,63 @@
       <div class="course-actions">
         <button id="learning-map" class="primary" type="button" aria-haspopup="dialog" aria-controls="map-dialog">Learning map</button>
       </div>
+      <section class="course-question" aria-label="A question">
+        <h3>Do you know?</h3>
+        <p id="course-question"></p>
+        <details>
+          <summary>Show the answer</summary>
+          <p id="course-answer"></p>
+        </details>
+      </section>
       <section class="course-preparation" aria-label="About this course">
         <h3>Learn first</h3>
         <p id="course-prerequisites"></p>
         <h3>By the end you can</h3>
         <p id="course-outcome"></p>
+        <div id="courses-after">
+          <h3>Where you’ll use it</h3>
+          <p id="courses-next"></p>
+          <details id="courses-later"></details>
+        </div>
         <h3>History</h3>
         <p id="course-history"></p>
       </section>
     </div>
   </div>
-  <h2 id="chapters" tabindex="-1" hidden>Chapters</h2>
+  <h2 id="chapters" hidden>Chapters</h2>
   <ol id="chapter-list" class="chapter-list" role="list" aria-labelledby="chapters"></ol>
-  <dialog id="map-dialog" class="map-dialog" aria-labelledby="map-title">
-    <div class="map-dialog-heading">
-      <h2 id="map-title"></h2>
-      <p class="map-controls" id="map-controls">
-        <span>Pan: drag, swipe, or arrow keys</span>
-        <span>Zoom: wheel or <kbd>+</kbd> / <kbd>-</kbd></span>
-      </p>
+  <dialog id="map-dialog" class="map-dialog" aria-labelledby="map-title" aria-describedby="map-summary">
+    <div class="map-heading">
+      <span id="map-icon" class="map-icon"></span>
+      <div>
+        <h2 id="map-title"></h2>
+        <p id="map-summary"></p>
+      </div>
       <form method="dialog">
-        <button class="secondary" type="submit" autofocus>Close</button>
+        <button class="secondary icon-button" type="submit" aria-label="Close" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
       </form>
     </div>
-    <p id="map-summary" class="map-summary" aria-live="polite"></p>
-    <div id="course-graph" class="map-viewport" role="region" aria-describedby="map-controls" tabindex="0">
-      <div class="map-world">
-        <svg class="map-wires" aria-hidden="true">
-          <defs><marker id="map-tip" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8z"/></marker></defs>
-          <g></g>
-        </svg>
-        <ul class="map-nodes" aria-label="Courses, in the order to take them" role="list"></ul>
+    <div class="map-frame">
+      <div id="course-graph" class="map-viewport" role="region" aria-labelledby="map-title" aria-describedby="map-keys" tabindex="0">
+        <div class="map-world">
+          <svg class="map-wires" aria-hidden="true">
+            <defs><marker id="map-tip" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8z"/></marker></defs>
+            <g></g>
+          </svg>
+          <ul class="map-nodes" aria-label="Courses, in the order to take them" role="list"></ul>
+        </div>
       </div>
+      <div class="map-zoom">
+        <button id="zoom-in" class="secondary icon-button" type="button" aria-label="Zoom in">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button id="zoom-out" class="secondary icon-button" type="button" aria-label="Zoom out">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+      </div>
+      <p id="map-keys" class="visually-hidden">Use the arrow keys to move around, and + or - to zoom.</p>
     </div>
   </dialog>
   <script>showCourse();</script>
