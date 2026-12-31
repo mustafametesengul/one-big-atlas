@@ -5,7 +5,9 @@
 <title>Computer Science Atlas</title>
 <link rel="stylesheet" href="shared/slides.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script src="shared/page-transitions.js"></script>
+<!-- Loaded before the page is drawn, so it never shows without its courses. -->
+<script src="shared/courses.js"></script>
+<script src="shared/catalog.js"></script>
 <header>
   <h1><a class="course-brand" href="#">
     <img src="favicon.svg" width="32" height="32" alt="">
@@ -18,8 +20,6 @@
   <p>Courses in computer science and the math and physics behind it. Each course page has a learning map that shows what to learn first.</p>
   <ol id="course-list" class="course-grid" role="list" aria-labelledby="courses"></ol>
   <noscript><p>Turn on JavaScript to see the courses.</p></noscript>
-  <script src="shared/courses.js"></script>
-  <script src="shared/catalog.js"></script>
   <script>
     document.getElementById('course-list').append(...Object.entries(courses).map(([name, course]) => {
       const link = element('a', '',

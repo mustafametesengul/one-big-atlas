@@ -5,7 +5,11 @@
 <title>Course chapters</title>
 <link rel="stylesheet" href="shared/slides.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script src="shared/page-transitions.js"></script>
+<!-- Loaded before the page is drawn, so it never shows without its course. -->
+<script src="shared/courses.js"></script>
+<script src="shared/catalog.js"></script>
+<script src="shared/learning-map.js"></script>
+<script src="shared/course-page.js"></script>
 <header>
   <h1><a class="course-brand" href="index.html">
     <img src="favicon.svg" width="32" height="32" alt="">
@@ -56,9 +60,6 @@
       </div>
     </div>
   </dialog>
-  <script src="shared/courses.js"></script>
-  <script src="shared/catalog.js"></script>
-  <script src="shared/learning-map.js"></script>
-  <script src="shared/course-page.js"></script>
+  <script>showCourse();</script>
 </main>
 </html>

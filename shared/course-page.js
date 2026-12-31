@@ -1,5 +1,5 @@
 // Fills course.html with the course named in the address, such as course.html?algebra.
-{
+function showCourse() {
   const name = Object.keys(courses).find(course => `?${courseSlug(course)}` === location.search);
   const find = id => document.getElementById(id);
 
