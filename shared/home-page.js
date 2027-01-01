@@ -46,6 +46,13 @@ function showCourses() {
   const simplify = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
     .replace(/[’']/g, '').replace(/[^\p{L}\p{N}+#]+/gu, ' ').trim();
 
+  // Terms may have another name in brackets, such as "hash table (hash map)", which counts as the same.
+  // Terms that say which meaning they have, such as "vertex of a graph", are also found as just "vertex".
+  function namesOf({ text, title }) {
+    const names = text.split(/[()]/);
+    return title && text !== title ? [...names, text.replace(/ (in|of|on|to) (a|an|the) .*/, '')] : names;
+  }
+
   // Everything that can be found: courses, chapters and the terms they teach.
   const entries = Object.entries(courses).flatMap(([name, course]) => [
     { text: name, name },
@@ -53,12 +60,11 @@ function showCourses() {
       const chapter = { name, title, number: index + 1 };
       return [{ text: title, all: ` ${simplify(`${title} ${terms}`)} `, ...chapter }, ...splitTerms(terms).map(text => ({ text, ...chapter }))];
     }),
-  ]).map(entry => ({ ...entry, names: entry.text.split(/[()]/).map(simplify).filter(Boolean) }));
+  ]).map(entry => ({ ...entry, names: namesOf(entry).map(simplify).filter(Boolean) }));
 
   const hasWords = (words, query) => query.split(' ').every(word => words.includes(` ${word}`));
 
   // Lower is better: the same text, its initials, its first words, any of its words, then beginnings of words.
-  // Terms may have another name in brackets, such as "hash table (hash map)", which counts as the same.
   function rankName(name, query) {
     const words = ` ${name} `;
     if (name === query || name === `${query}s` || name.replaceAll(' ', '') === query.replaceAll(' ', '')) return 0;
