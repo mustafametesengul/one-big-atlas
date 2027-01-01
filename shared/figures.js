@@ -55,7 +55,7 @@ function hop(from,to,y,label,color='var(--write)',height=48) {
     text(middle,y-height-10,label,'flow',color);
 }
 // The chapters of a course in courses.js, with the one that the reader is in.
-function courseMap(course,current) {
+function chapterList(course,current) {
   const chapters = Object.keys(courses[course].chapters);
   const step = Math.min(68,346/chapters.length);
   const height = step-Math.min(12,step/7);

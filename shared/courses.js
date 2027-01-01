@@ -1,7 +1,7 @@
-// Every course in the app, in alphabetical order. This is the only place where courses are kept.
+// Every course in the atlas, in alphabetical order. This is the only place where courses are kept.
 // Follow the rules in rules.html when adding or changing one. A new course also needs an icon in catalog.js.
 // Each chapter comes with the key terms that it explains.
-// A course with "lessons: true" has slides for every chapter, in lessons/.
+// A course with "slides: true" has slides for every chapter, in courses/.
 const courses = {
   'Abstract algebra': {
     area: 'Algebra, logic and geometry',
@@ -188,7 +188,7 @@ const courses = {
     question: 'What do you get if you add every whole number from 1 to 100?',
     answer: '5,050. Pair the first with the last: 1 + 100, 2 + 99 and so on give 50 pairs of 101.',
     prerequisites: [],
-    lessons: true,
+    slides: true,
     chapters: {
       'From counting to calculating': 'whole number, natural number (counting number), Roman numeral, Hindu-Arabic numeral',
       'Place value': 'digit, base ten (number base), ones, tens, hundreds, zero as a placeholder',

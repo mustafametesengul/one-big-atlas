@@ -102,20 +102,20 @@ function drawFigure({label,figure},playing) {
     part.animate([{opacity:.1},{opacity:1}],{duration:300,delay:part.dataset.step*figureStepDuration,fill:'backwards'});
   }
 }
-function draw(lesson,playing=false) {
+function draw(slide,playing=false) {
   cancelAnimationFrame(frame);
-  const textOnly = !lesson.figure && !lesson.diagram;
-  document.querySelector('.chapter-deck').classList.toggle('text-only',textOnly);
+  const textOnly = !slide.figure && !slide.diagram;
+  document.querySelector('.slide').classList.toggle('text-only',textOnly);
   if (textOnly) {
     $('scene').innerHTML = '';
     $('play').hidden = true;
     return;
   }
-  if (lesson.figure) {
-    drawFigure(lesson,playing);
+  if (slide.figure) {
+    drawFigure(slide,playing);
     return;
   }
-  let {status,detail,diagram,operation,reply,before,after,restore,setup,backup,timeout,disaster} = lesson;
+  let {status,detail,diagram,operation,reply,before,after,restore,setup,backup,timeout,disaster} = slide;
   const writing = operation === 'Write';
   if (writing && after!==undefined) {
     detail = `${before} → ${after}`;
@@ -255,8 +255,8 @@ function link(from,to,broken=false,send=true) {
       <path class="ack" stroke="var(--up)" marker-end="url(#ack)"/>
     </g>` : '');
 }
-function startChapter(lessons) {
-  let step = 0;
+function showSlides(slides) {
+  let current = 0;
   let storyFade;
   const story = $('story');
   const nav = document.querySelector('nav');
@@ -264,7 +264,7 @@ function startChapter(lessons) {
   const previousChapter = $('previous-chapter');
   const next = $('next');
   const nextChapter = $('next-chapter');
-  lessons.forEach(({topic},i)=>{
+  slides.forEach(({topic},i)=>{
     const button = document.createElement('button');
     button.setAttribute('aria-label',`${i+1}. ${topic}`);
     button.title = topic;
@@ -272,26 +272,26 @@ function startChapter(lessons) {
     nav.append(button);
   });
   function show(index,focus=true) {
-    const changed = index !== step;
-    step = index;
-    const lesson = lessons[step];
-    $('progress').textContent = `${step+1} / ${lessons.length}`;
-    $('lesson').setAttribute('aria-label',lesson.topic);
-    story.innerHTML = lesson.story;
-    draw(lesson);
+    const changed = index !== current;
+    current = index;
+    const slide = slides[current];
+    $('progress').textContent = `${current+1} / ${slides.length}`;
+    $('slide-text').setAttribute('aria-label',slide.topic);
+    story.innerHTML = slide.story;
+    draw(slide);
     if (focus && changed) {
       storyFade?.cancel();
       storyFade = reducedMotion.matches ? undefined :
         story.animate([{opacity:.65},{opacity:1}],{duration:140,easing:'ease-out'});
     }
     [...nav.children].forEach((button,i)=>{
-      button.classList.toggle('done',i<step);
-      if (i===step) button.setAttribute('aria-current','step');
+      button.classList.toggle('done',i<current);
+      if (i===current) button.setAttribute('aria-current','step');
       else button.removeAttribute('aria-current');
     });
-    back.hidden = step === 0;
+    back.hidden = current === 0;
     previousChapter.hidden = !back.hidden || !previousChapter.href;
-    next.hidden = step === lessons.length-1;
+    next.hidden = current === slides.length-1;
     nextChapter.hidden = !next.hidden;
     if (focus) {
       story.focus({preventScroll:true});
@@ -299,17 +299,17 @@ function startChapter(lessons) {
     }
   }
   $('play').onclick = ()=>{
-    draw(lessons[step],true);
+    draw(slides[current],true);
     $('scene').scrollIntoView({block:'nearest',behavior:reducedMotion.matches?'auto':'smooth'});
   };
-  back.onclick = ()=>show(step-1);
-  next.onclick = ()=>show(step+1);
+  back.onclick = ()=>show(current-1);
+  next.onclick = ()=>show(current+1);
   document.addEventListener('keydown',event=>{
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key==='ArrowRight' && step<lessons.length-1) show(step+1);
-    if (event.key==='ArrowLeft' && step>0) show(step-1);
+    if (event.key==='ArrowRight' && current<slides.length-1) show(current+1);
+    if (event.key==='ArrowLeft' && current>0) show(current-1);
   });
-  show(location.hash === '#last-slide' ? lessons.length-1 : 0,false);
-  document.querySelector('.chapter-deck').hidden = false;
+  show(location.hash === '#last-slide' ? slides.length-1 : 0,false);
+  document.querySelector('.slide').hidden = false;
   nav.closest('footer').hidden = false;
 }

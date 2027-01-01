@@ -32,13 +32,10 @@ function showCourses() {
     const names = Object.keys(courses).filter(name => courses[name].area === area)
       .sort((a, b) => stepsBefore(a) - stepsBefore(b));
     const title = element('h3', '', area);
-    title.id = courseSlug(area);
+    title.id = slug(area);
     const list = element('ol', 'course-grid', ...names.map(courseCard));
     list.setAttribute('role', 'list');
     list.setAttribute('aria-labelledby', title.id);
-    const link = element('a', '', area);
-    link.href = `#${title.id}`;
-    areas.querySelector('nav').append(link);
     areas.append(title, list);
   }
 

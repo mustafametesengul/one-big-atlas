@@ -5,7 +5,7 @@ function setUpLearningMap(course) {
   const dialog = document.getElementById('map-dialog');
   const title = dialog.querySelector('#map-title');
   const summary = dialog.querySelector('#map-summary');
-  const viewport = dialog.querySelector('#course-graph');
+  const viewport = dialog.querySelector('#map-viewport');
   const board = viewport.querySelector('.map-world');
   const wires = board.querySelector('.map-wires g');
   const nodeList = board.querySelector('.map-nodes');

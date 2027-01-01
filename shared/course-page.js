@@ -1,6 +1,6 @@
 // Fills course.html with the course named in the address, such as course.html?algebra.
 function showCourse() {
-  const name = Object.keys(courses).find(course => `?${courseSlug(course)}` === location.search);
+  const name = Object.keys(courses).find(course => `?${slug(course)}` === location.search);
   const find = id => document.getElementById(id);
 
   function courseLinks(names) {
@@ -23,7 +23,7 @@ function showCourse() {
   if (name) {
     const course = courses[name];
     document.title = `${name} · One Big Atlas`;
-    find('course').append(courseIcon(name));
+    find('course-icon').append(courseIcon(name));
     find('course-name').textContent = name;
     find('course-useful').textContent = sentence(course.useful);
     find('course-question').textContent = course.question;
@@ -41,15 +41,16 @@ function showCourse() {
       element('summary', '', `${later.length} more ${later.length === 1 ? 'course' : 'courses'} later on`),
       element('p', '', ...courseLinks(later)));
 
+    if (course.slides) find('slides-missing').remove();
     find('chapter-list').append(...Object.entries(course.chapters).map(([title, terms], index) => {
       const number = element('span', 'chapter-number', element('span', 'visually-hidden', 'Chapter '), index + 1);
       const text = element('div', '', element('strong', '', title));
       // Only the chapter that a search leads to shows its terms, so new words don't scare anyone.
       if (terms && location.hash === `#chapter-${index + 1}`) text.append(element('p', 'chapter-terms', terms));
       let item = element('li', 'chapter', number, text);
-      if (course.lessons) {
+      if (course.slides) {
         const link = element('a', 'chapter', number, text);
-        link.href = lessonUrl(name, title);
+        link.href = chapterUrl(name, title);
         item = element('li', '', link);
       }
       item.id = `chapter-${index + 1}`;
@@ -57,7 +58,7 @@ function showCourse() {
     }));
 
     find('course-missing').remove();
-    find('course').hidden = find('chapters').hidden = false;
+    find('course').hidden = false;
     setUpLearningMap(name);
   }
 }

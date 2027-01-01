@@ -71,7 +71,7 @@ const slides = [
     <p>You only need to be able to count. If you learned all this long ago and forgot some of it, this is a good place to come back to.</p>
     <p>The course has 12 short chapters. Each one ends with a few questions, so you can check what you learned. Keep a pencil and some paper next to you.</p>`,
     label:'The 12 chapters of this course. You are starting chapter 1, From counting to calculating',
-    figure:()=>courseMap('Arithmetic',1)
+    figure:()=>chapterList('Arithmetic',1)
   },
   {
     topic:'Why it’s useful',

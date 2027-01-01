@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Course · One Big Atlas</title>
-<link rel="stylesheet" href="shared/slides.css">
+<link rel="stylesheet" href="shared/styles.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <!-- Loaded before the page is drawn, so it never shows without its course. -->
 <script src="shared/courses.js"></script>
@@ -11,46 +11,57 @@
 <script src="shared/learning-map.js"></script>
 <script src="shared/course-page.js"></script>
 <header>
-  <h1><a class="course-brand" href="index.html">
+  <h1><a class="brand" href="index.html">
     <img src="favicon.svg" width="32" height="32" alt="">
     One Big Atlas
   </a></h1>
-  <a class="chapter-index-link" href="index.html">All courses</a>
+  <a class="header-link" href="index.html">All courses</a>
 </header>
-<main class="course-index">
+<main class="page">
   <p id="course-missing">This course page couldn’t be shown. <a href="index.html">See all courses</a>.</p>
-  <div id="course" class="course-hero" hidden>
-    <div>
+  <div id="course" class="course" hidden>
+    <div class="course-hero">
+      <span id="course-icon" class="course-cover"></span>
       <h2 id="course-name"></h2>
       <p id="course-useful"></p>
-      <div class="course-actions">
-        <button id="learning-map" class="primary" type="button" aria-haspopup="dialog" aria-controls="map-dialog">Learning map</button>
-      </div>
-      <section class="course-question" aria-label="A question">
-        <h3>Do you know?</h3>
-        <p id="course-question"></p>
-        <details>
-          <summary>Show the answer</summary>
-          <p id="course-answer"></p>
-        </details>
-      </section>
-      <section class="course-preparation" aria-label="About this course">
-        <h3>Learn first</h3>
-        <p id="course-prerequisites"></p>
-        <h3>By the end you can</h3>
-        <p id="course-outcome"></p>
+      <button id="learning-map" class="secondary" type="button" aria-haspopup="dialog" aria-controls="map-dialog">Learning map</button>
+    </div>
+    <section class="course-section" aria-labelledby="chapters">
+      <h3 id="chapters">Chapters</h3>
+      <p id="slides-missing">No slides yet</p>
+      <ol id="chapter-list" class="chapter-list" role="list" aria-labelledby="chapters"></ol>
+    </section>
+    <section class="course-section" aria-labelledby="about">
+      <h3 id="about">About this course</h3>
+      <div class="course-facts">
+        <div>
+          <h4>Learn first</h4>
+          <p id="course-prerequisites"></p>
+        </div>
+        <div>
+          <h4>By the end you can</h4>
+          <p id="course-outcome"></p>
+        </div>
         <div id="courses-after">
-          <h3>Where you’ll use it</h3>
+          <h4>Where you’ll use it</h4>
           <p id="courses-next"></p>
           <details id="courses-later"></details>
         </div>
-        <h3>History</h3>
-        <p id="course-history"></p>
-      </section>
-    </div>
+        <div>
+          <h4>History</h4>
+          <p id="course-history"></p>
+        </div>
+        <div>
+          <h4>Do you know?</h4>
+          <p id="course-question"></p>
+          <details>
+            <summary>Show the answer</summary>
+            <p id="course-answer"></p>
+          </details>
+        </div>
+      </div>
+    </section>
   </div>
-  <h2 id="chapters" hidden>Chapters</h2>
-  <ol id="chapter-list" class="chapter-list" role="list" aria-labelledby="chapters"></ol>
   <dialog id="map-dialog" class="map-dialog" aria-labelledby="map-title" aria-describedby="map-summary">
     <div class="map-heading">
       <span id="map-icon" class="map-icon"></span>
@@ -65,7 +76,7 @@
       </form>
     </div>
     <div class="map-frame">
-      <div id="course-graph" class="map-viewport" role="region" aria-labelledby="map-title" aria-describedby="map-keys" tabindex="0">
+      <div id="map-viewport" class="map-viewport" role="region" aria-labelledby="map-title" aria-describedby="map-keys" tabindex="0">
         <div class="map-world">
           <svg class="map-wires" aria-hidden="true">
             <defs><marker id="map-tip" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8z"/></marker></defs>

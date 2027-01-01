@@ -2,30 +2,30 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesson · One Big Atlas</title>
-<link rel="stylesheet" href="shared/slides.css">
+<title>Chapter · One Big Atlas</title>
+<link rel="stylesheet" href="shared/styles.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <!-- Loaded before the page is drawn, so it never shows without its slides. -->
 <script src="shared/courses.js"></script>
 <script src="shared/catalog.js"></script>
 <script src="shared/slides.js"></script>
 <script src="shared/figures.js"></script>
-<script src="shared/lesson-page.js"></script>
+<script src="shared/chapter-page.js"></script>
 <header>
-  <h1><a id="lesson-course" class="course-brand" href="index.html">
+  <h1><a id="course-link" class="brand" href="index.html">
     <img src="favicon.svg" width="32" height="32" alt="">
     One Big Atlas
   </a></h1>
-  <h2 id="lesson-title" class="chapter-title" hidden></h2>
-  <a id="all-chapters" class="chapter-index-link" href="index.html">All courses</a>
+  <h2 id="chapter-title" class="chapter-title" hidden></h2>
+  <a id="all-chapters" class="header-link" href="index.html">All courses</a>
 </header>
-<p id="lesson-missing">This lesson couldn’t be shown. <a href="index.html">See all courses</a>.</p>
-<main class="chapter-deck" hidden>
-  <section id="lesson">
+<p id="chapter-missing">This chapter couldn’t be shown. <a href="index.html">See all courses</a>.</p>
+<main class="slide" hidden>
+  <section id="slide-text">
     <div id="story" tabindex="-1"></div>
     <button class="primary" id="play" aria-controls="scene">Play animation</button>
   </section>
-  <aside aria-label="Diagram">
+  <aside aria-label="Figure">
     <div id="scene"></div>
   </aside>
 </main>
@@ -40,5 +40,5 @@
   </div>
 </footer>
 <noscript><p>Turn on JavaScript to see the slides.</p></noscript>
-<script>showLesson();</script>
+<script>showChapter();</script>
 </html>

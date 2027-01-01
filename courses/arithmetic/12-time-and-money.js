@@ -170,6 +170,6 @@ const slides = [
     <p>The same few ideas came back again and again: make groups, split a hard problem into easy ones, and go backward to check.</p>
     <p>From here you can go two ways. <a href="${courseUrl('Rational numbers')}">Rational numbers</a> fills the gaps between the whole numbers, with fractions, decimals and percentages. <a href="${courseUrl('Block coding')}">Block coding</a> shows you how to make a computer do the calculating.</p>`,
     label:'The 12 chapters of this course. You finished all of them',
-    figure:()=>courseMap('Arithmetic',12)
+    figure:()=>chapterList('Arithmetic',12)
   }
 ];
