@@ -1,6 +1,6 @@
 // Every course in the app, in alphabetical order. This is the only place where courses are kept.
 // Follow the rules in rules.html when adding or changing one. A new course also needs an icon in catalog.js.
-// Each chapter comes with the key terms that it explains. The first chapter has none.
+// Each chapter comes with the key terms that it explains.
 const courses = {
   'Abstract algebra': {
     area: 'Algebra, logic and geometry',
@@ -11,7 +11,7 @@ const courses = {
     answer: "10. Burnside's lemma finds this by averaging, over the 24 rotations, how many colorings each rotation leaves unchanged.",
     prerequisites: ['Discrete mathematics', 'Linear algebra', 'Number theory'],
     chapters: {
-      'Why abstract algebra?': '',
+      'Symmetry you can calculate with': 'algebraic structure, binary operation, quintic equation',
       'Groups': 'group, abelian group, symmetry group',
       'Subgroups': 'subgroup, cyclic group, generator of a group, Cayley graph',
       'Permutation groups': 'cycle notation, symmetric group, alternating group',
@@ -34,7 +34,7 @@ const courses = {
     answer: 'It found that circling and hitting the same targets again and again earned more points. It did what was rewarded, not what was meant.',
     prerequisites: ['Large language models'],
     chapters: {
-      'Why AI safety?': '',
+      'Machines that do what we mean': 'AI alignment, existential risk, AI misuse, control problem',
       'Specifying goals': 'specification gaming, proxy goal, instrumental convergence, goal misgeneralization',
       'Attacks on models': 'adversarial example, jailbreak, prompt injection',
       'Unfamiliar situations': 'distribution shift, out-of-distribution detection, model calibration',
@@ -57,7 +57,7 @@ const courses = {
     answer: 'Always 5. Call the number x: (2x + 10) / 2 − x = 5.',
     prerequisites: ['Rational numbers'],
     chapters: {
-      'Why algebra?': '',
+      'Letters for unknown numbers': 'unknown, equals sign, algebraic notation, al-jabr',
       'Variables and expressions': 'variable, expression, coefficient, like terms, distributive property',
       'Linear equations': 'equation, solution, inverse operation',
       'Formulas and word problems': 'formula, substitution, rearranging a formula',
@@ -76,7 +76,7 @@ const courses = {
     answer: "Perfect fifths and perfect octaves don't fit together: twelve fifths overshoot seven octaves by a little. Pianos spread that error over all the keys so that every song sounds fine.",
     prerequisites: ['Probability', 'Programming'],
     chapters: {
-      'Why algorithmic composition?': '',
+      'From musical dice to live coding': 'musical dice game, computer music, algorithmic composition, Illiac Suite',
       'Notes as numbers': 'musical pitch, MIDI, octave, semitone',
       'Tuning': 'equal temperament, just intonation, frequency ratio',
       'Rhythm': 'meter, tempo, Euclidean rhythm, polyrhythm',
@@ -87,7 +87,7 @@ const courses = {
       'Musical grammars': 'musical grammar, theme and variation',
       'Patterns that shift': 'canon, phase music, twelve-tone row',
       'Live coding': 'live coding, step sequencer',
-      'Learning from examples': 'music corpus, style imitation',
+      'Learning from existing music': 'music corpus, style imitation',
     },
   },
   'Algorithms': {
@@ -99,7 +99,7 @@ const courses = {
     answer: 'Two. Weigh three against three. That tells you which group has the heavy ball, and one more weighing finds it.',
     prerequisites: ['Data structures', 'Discrete mathematics'],
     chapters: {
-      'Why algorithms?': '',
+      'Recipes that solve problems': 'problem instance, brute force, correct algorithm, efficient algorithm',
       'Correctness and running time': 'loop invariant, asymptotic analysis, Big Omega, Big Theta',
       'Sorting': 'insertion sort, selection sort, bubble sort, merge sort, quicksort, radix sort, lower bound for sorting',
       'Divide and conquer': 'divide and conquer, master theorem',
@@ -122,7 +122,7 @@ const courses = {
     answer: 'The parabola. The dish and the headlight use its focus to gather or send light, and a thrown ball follows one if you ignore the air.',
     prerequisites: ['Exponential functions', 'Trigonometry'],
     chapters: {
-      'Why analytic geometry?': '',
+      'Where algebra meets geometry': 'Cartesian coordinates, locus, coordinate proof',
       'Distances, midpoints and circles': 'distance formula (Euclidean distance), midpoint formula, equation of a circle',
       'Parabolas': 'focus, directrix, axis of symmetry, conic section',
       'Ellipses and hyperbolas': 'ellipse, hyperbola, major axis, eccentricity',
@@ -143,7 +143,7 @@ const courses = {
     answer: 'No, unless the lower point is straight below. A curve called a cycloid is faster, because the ball gains speed early. This puzzle from 1696 helped start the calculus of variations.',
     prerequisites: ['Classical mechanics', 'Differential equations', 'Multivariable calculus'],
     chapters: {
-      'Why analytical mechanics?': '',
+      'Motion without tracking forces': 'constraint force, virtual work, variational principle',
       'Generalized coordinates and constraints': 'generalized coordinate, degree of freedom, holonomic constraint',
       'Calculus of variations': 'functional, stationary value, brachistochrone',
       'The principle of least action': 'action, Lagrangian',
@@ -166,7 +166,7 @@ const courses = {
     answer: "Gabriel's horn: rotate y = 1/x, from x = 1 on, around the x-axis. Its volume is exactly π, but its surface area is infinite.",
     prerequisites: ['Integral calculus'],
     chapters: {
-      'Why applications of integration?': '',
+      'Slice, measure, add up': 'slicing method, differential element (thin slice), cross-section of a solid',
       'Areas between curves': 'region between curves, top minus bottom',
       'Volumes by disks and washers': 'solid of revolution, disk method, washer method',
       'Volumes by cylindrical shells': 'shell method',
@@ -188,8 +188,8 @@ const courses = {
     answer: '5,050. Pair the first with the last: 1 + 100, 2 + 99 and so on give 50 pairs of 101.',
     prerequisites: [],
     chapters: {
-      'Why arithmetic?': '',
-      'Place value': 'digit, base ten (number base), ones, tens, hundreds, zero as a placeholder, Roman numeral',
+      'From counting to calculating': 'whole number, natural number (counting number), Roman numeral, Hindu-Arabic numeral',
+      'Place value': 'digit, base ten (number base), ones, tens, hundreds, zero as a placeholder',
       'Addition and subtraction': 'sum, difference, carrying, borrowing, number line',
       'Multiplication': 'multiplication table (times table), product, array of rows, long multiplication',
       'Division': 'quotient, remainder, dividend, long division, even number, odd number',
@@ -211,8 +211,8 @@ const courses = {
     answer: "It looks a limited number of moves ahead, judges positions without playing to the end and skips branches that can't change its choice.",
     prerequisites: ['Algorithms'],
     chapters: {
-      'Why artificial intelligence?': '',
-      'Agents and environments': 'agent, environment, rationality, Turing test',
+      'Can a machine be intelligent?': 'Turing test, symbolic AI, narrow AI, artificial general intelligence (AGI), AI winter',
+      'Agents and environments': 'agent, environment, rationality',
       'Searching for solutions': 'state space, uniform-cost search, iterative deepening',
       'Searching with a heuristic': 'heuristic, A* search, admissible heuristic',
       'Playing against an opponent': 'chess engine, minimax search, alpha-beta pruning, evaluation function',
@@ -234,7 +234,7 @@ const courses = {
     answer: 'It throws away sounds you could hardly hear anyway, such as quiet tones hidden behind loud ones.',
     prerequisites: ['Signal processing'],
     chapters: {
-      'Why audio processing?': '',
+      'How we learned to record sound': 'phonograph, analog recording, digital audio',
       'Sound and hearing': 'loudness, timbre, auditory masking',
       'Audio formats and real-time sound': 'microphone, WAV, audio buffer, real-time audio',
       'Filters and equalization': 'equalizer, cutoff frequency',
@@ -256,7 +256,7 @@ const courses = {
     answer: 'Two, if you repeat them: move forward and turn 90 degrees, four times. A loop saves you from writing all eight.',
     prerequisites: ['Arithmetic'],
     chapters: {
-      'Why block coding?': '',
+      'Telling a computer what to do': 'program, coding, programming language, visual programming (block-based programming)',
       'Step-by-step instructions': 'algorithm, sequence of steps, command, flowchart',
       'Moving characters': 'sprite, position, direction, stage',
       'Events': 'event, click, key press, broadcast',
@@ -279,7 +279,7 @@ const courses = {
     answer: 'Everyone keeps the same ordered list of payments. Once a block records your first payment, the network rejects the second.',
     prerequisites: ['Cryptography', 'Distributed systems'],
     chapters: {
-      'Why blockchain?': '',
+      'Money without a bank': 'digital cash, double spending, decentralization, distributed ledger, cryptocurrency',
       'Blocks, wallets and transactions': 'Bitcoin, block, wallet, Merkle tree, transaction fee',
       'Peer-to-peer networks': 'peer-to-peer network, gossip protocol, full node',
       'Proof of work': 'proof of work, mining, mining difficulty, 51% attack',
@@ -301,7 +301,7 @@ const courses = {
     answer: "They're all products, defined by the same rule about arrows. What you prove about products in general holds for all three.",
     prerequisites: ['Abstract algebra', 'Type theory'],
     chapters: {
-      'Why category theory?': '',
+      'The same pattern everywhere': 'mathematical abstraction, commutative diagram, structure-preserving map',
       'Categories': 'object of a category, morphism, category',
       'Isomorphisms and duality': 'opposite category, dual statement',
       'Functors': 'functor, functors in programming',
@@ -323,7 +323,7 @@ const courses = {
     answer: 'No. Wealth probably drives both. Causal inference is about finding and removing that kind of hidden common cause.',
     prerequisites: ['Statistical modeling'],
     chapters: {
-      'Why causal inference?': '',
+      'Did it really cause that?': 'spurious correlation, natural experiment, reverse causation, causal effect',
       'Potential outcomes': 'potential outcome, treatment effect, counterfactual',
       'Randomized experiments': 'random assignment, placebo, average treatment effect',
       'Causal graphs': 'directed acyclic graph, confounder, collider',
@@ -346,7 +346,7 @@ const courses = {
     answer: "They don't do it by hand. They describe what the chip should do, and software picks ready-made building blocks, places them and connects them with kilometers of tiny wires.",
     prerequisites: ['Computer architecture', 'Electromagnetism'],
     chapters: {
-      'Why chip design?': '',
+      'Billions of switches on a fingernail': "semiconductor, integrated circuit, Moore's law, VLSI (very-large-scale integration)",
       'Transistors as switches': 'MOSFET (field-effect transistor), p-n junction, threshold voltage',
       'Gates from transistors': 'CMOS, inverter, transmission gate',
       'Making a chip': 'chip manufacturing (semiconductor fabrication), wafer, photolithography, etching, clean room, yield',
@@ -355,7 +355,7 @@ const courses = {
       'Power and heat': 'dynamic power, leakage current, clock gating, Dennard scaling, dark silicon',
       'One clock for the whole chip': 'clock tree, clock skew, setup time, metastability',
       'Memory cells': 'SRAM cell, DRAM cell, memory refresh, flash cell',
-      'From code to chip': 'VLSI (very-large-scale integration), logic synthesis, standard cell, place and route',
+      'From code to chip': 'logic synthesis, standard cell, place and route',
       'Testing a chip': 'testbench, design verification, scan chain, tape-out',
       'A whole system on a chip': 'system on a chip (SoC), chiplet, network on a chip',
     },
@@ -369,7 +369,7 @@ const courses = {
     answer: 'Neither. Without air they fall at the same rate. Apollo 15 astronaut David Scott tried it in 1971.',
     prerequisites: ['Analytic geometry'],
     chapters: {
-      'Why classical mechanics?': '',
+      'Predicting how things move': 'kinematics, dynamics, physical quantity, physical law',
       'Motion in a straight line': 'displacement, velocity, acceleration, free fall',
       'Projectile and circular motion': 'projectile, centripetal acceleration, relative motion',
       "Forces and Newton's laws": "force, Newton's laws, free-body diagram, normal force, weight",
@@ -392,7 +392,7 @@ const courses = {
     answer: "No. It can rent extra servers for that hour and then give them back. When this happens by itself, it's called autoscaling.",
     prerequisites: ['Distributed systems', 'Web services'],
     chapters: {
-      'Why cloud computing?': '',
+      'Computers you rent by the second': 'cloud computing, pay as you go, elasticity, economies of scale',
       'Inside a data center': 'region, availability zone, server rack',
       'Renting computers': 'infrastructure as a service, instance type, machine image',
       'Storage in the cloud': 'object storage, block storage, durability',
@@ -415,7 +415,7 @@ const courses = {
     answer: 'It holds extra data, made with a Reed-Solomon code. At the highest setting it still reads when about 30% of its data is damaged.',
     prerequisites: ['Information theory', 'Number theory'],
     chapters: {
-      'Why coding theory?': '',
+      'Messages that repair themselves': 'repetition code, forward error correction, transmission error',
       'Error detection': 'parity bit, checksum, cyclic redundancy check',
       'Hamming codes': 'error-correcting code, Hamming distance, Hamming code, minimum distance',
       'Linear codes': 'generator matrix, parity-check matrix, syndrome',
@@ -438,7 +438,7 @@ const courses = {
     answer: "The philosopher John Searle said no, and argued that programs don't understand either. Others reply that the whole room does. People still argue about it.",
     prerequisites: ['Artificial intelligence'],
     chapters: {
-      'Why cognitive science?': '',
+      'Is the mind a program?': 'cognition, computational theory of mind, behaviorism, cognitive revolution',
       'Minds and machines': 'Chinese room, functionalism, consciousness',
       'Levels of explanation': "Marr's levels, cognitive architecture, reaction time",
       'Making sense of what we see': 'perceptual grouping, ambiguous figure, top-down perception',
@@ -461,7 +461,7 @@ const courses = {
     answer: 'Yes. Take 1, and then always leave a multiple of 4. Whatever the other player does, you can do it again, down to 0.',
     prerequisites: ['Discrete mathematics'],
     chapters: {
-      'Why combinatorial games?': '',
+      'Games without luck': 'combinatorial game, perfect information, normal play, misère play',
       'Winning and losing positions': 'winning position, losing position, strategy stealing',
       'Nim': 'Nim, nim-sum, impartial game',
       'Many games at once': 'Sprague-Grundy theorem, nimber (Grundy number), sum of games',
@@ -483,7 +483,7 @@ const courses = {
     answer: 'Six. With five it can still fail. For bigger groups the number grows so fast that even computers struggle to find it.',
     prerequisites: ['Discrete mathematics'],
     chapters: {
-      'Why combinatorics?': '',
+      'Counting without listing': 'enumeration, existence problem, extremal problem, thirty-six officers problem',
       'Counting by matching': 'bijective proof, double counting',
       "Pascal's triangle": "Pascal's triangle, binomial theorem, multinomial coefficient",
       'Catalan numbers': 'Catalan number, ballot problem, balanced parentheses',
@@ -506,7 +506,7 @@ const courses = {
     answer: 'With one line: split the text into words, sort them, count repeats, sort by count and keep the top ten. Each step is a small tool, and pipes join them.',
     prerequisites: ['Programming'],
     chapters: {
-      'Why the command line?': '',
+      'Typing instead of clicking': 'command-line interface, graphical user interface, Unix, teletype',
       'Moving around': 'terminal, shell, working directory, file path, text editor',
       'Working with files': 'command option, wildcard, file permission (chmod), manual page',
       'Pipes and redirection': 'standard input, standard output, pipe, redirection',
@@ -529,7 +529,7 @@ const courses = {
     answer: 'You first write a small compiler in another language, then use it to compile a better one written in the new language. This is called bootstrapping.',
     prerequisites: ['Computer architecture', 'Programming languages', 'Theory of computation'],
     chapters: {
-      'Why compilers?': '',
+      'From source code to machine code': 'compiler, source language, target language, compiler pass (compiler phase)',
       'Lexical analysis': 'lexer, lexeme, longest match',
       'Top-down parsing': 'recursive descent, LL grammar, operator precedence, parser combinator',
       'Bottom-up parsing': 'shift-reduce parser, LR parser, parser generator',
@@ -551,7 +551,7 @@ const courses = {
     answer: 'Because of i. In the complex plane the function blows up at i and −i, and the series can only reach as far as the nearest trouble spot.',
     prerequisites: ['Infinite series', 'Vector calculus'],
     chapters: {
-      'Why complex analysis?': '',
+      'Real answers from imaginary numbers': 'casus irreducibilis, domain coloring, Riemann zeta function',
       'Mappings of the complex plane': 'complex function, Riemann sphere',
       'Complex derivatives': 'holomorphic function, Cauchy-Riemann equations',
       'Exponentials, logarithms and branches': 'complex logarithm, branch cut, multivalued function',
@@ -561,7 +561,7 @@ const courses = {
       'Laurent series and singularities': 'Laurent series, pole of a function, essential singularity, analytic function',
       'Residues': 'residue, residue theorem',
       'Evaluating real integrals': 'keyhole contour, principal value',
-      'Counting zeros': "argument principle, Rouché's theorem, Riemann zeta function",
+      'Counting zeros': "argument principle, Rouché's theorem",
       'Conformal maps': 'conformal map, Möbius transformation, Riemann mapping theorem',
     },
   },
@@ -574,7 +574,7 @@ const courses = {
     answer: 'One driver braked a little, the next one braked harder, and the wave grew as it traveled backward. Simple reactions add up to a jam that nobody wanted.',
     prerequisites: ['Probability', 'Programming'],
     chapters: {
-      'Why complex systems?': '',
+      'Simple rules, surprising results': 'complex system, emergence, feedback loop',
       'Cellular automata': 'cellular automaton, neighborhood of a cell, elementary rule',
       'The Game of Life': "Conway's Game of Life, glider",
       'Agents with simple rules': 'agent-based model (agent-based modeling), segregation model',
@@ -582,7 +582,7 @@ const courses = {
       'Epidemics': 'epidemic model (SIR model), reproduction number, herd immunity',
       'Events in a queue': 'discrete-event simulation, simulated clock, traffic wave',
       'Critical points': 'percolation, self-organized criticality, forest fire model',
-      'Patterns in nature': 'reaction-diffusion system (Turing pattern), self-organization, emergence',
+      'Patterns in nature': 'reaction-diffusion system (Turing pattern), self-organization',
       'Ants and swarms': 'swarm intelligence, ant colony optimization, indirect communication',
       'Evolution in a computer': 'artificial life, fitness landscape, self-replication',
       'Trusting a model': 'model validation, parameter sweep',
@@ -597,7 +597,7 @@ const courses = {
     answer: 'Yes, with a zero-knowledge proof. You keep asking random questions that only someone with a solution can answer correctly every time.',
     prerequisites: ['Theory of computation'],
     chapters: {
-      'Why complexity theory?': '',
+      'How hard can a problem be?': 'P versus NP problem, Millennium Prize Problem, computational resource, lower bound',
       'Hierarchy theorems': 'time hierarchy theorem, diagonalization, EXPTIME',
       'The polynomial hierarchy': 'oracle machine, polynomial hierarchy',
       'Boolean circuits': 'circuit complexity, P/poly, circuit lower bound',
@@ -620,8 +620,8 @@ const courses = {
     answer: 'Find pieces that overlap and join them, like a shredded newspaper with many copies. Drawn as a graph of overlaps, this becomes a search for a path.',
     prerequisites: ['Unsupervised learning'],
     chapters: {
-      'Why computational biology?': '',
-      'DNA, genes and proteins': 'bioinformatics, DNA, gene, protein, genetic code',
+      'Reading the code of life': 'bioinformatics, genome, DNA sequencing, Human Genome Project',
+      'DNA, genes and proteins': 'DNA, gene, protein, genetic code',
       'Comparing sequences': 'sequence alignment, gap penalty, scoring matrix',
       'Searching sequence databases': 'BLAST, seed match, E-value',
       'Assembling genomes': 'sequencing read, genome assembly, de Bruijn graph',
@@ -643,7 +643,7 @@ const courses = {
     answer: '4. The art gallery theorem says one guard for every three walls, rounded down, is always enough.',
     prerequisites: ['Algorithms', 'Linear algebra'],
     chapters: {
-      'Why computational geometry?': '',
+      'Geometry for machines': 'geometric algorithm, geometric primitive, closest pair of points, nearest neighbor problem (post office problem)',
       'Points, turns and precision': 'orientation test, degenerate case, exact arithmetic',
       'Convex hulls': 'convex hull, Graham scan',
       'Line segment intersections': 'sweep line, event queue',
@@ -666,7 +666,7 @@ const courses = {
     answer: 'The brain runs on about 20 watts, like a dim light bulb. A big training center uses tens of millions of watts. Brain-like chips try to close that gap.',
     prerequisites: ['Dynamical systems', 'Machine learning'],
     chapters: {
-      'Why computational neuroscience?': '',
+      'From squid nerves to brain implants': 'nervous system, biological neuron (nerve cell), neural model, connectome',
       'Neurons as circuits': 'membrane potential, ion channel, synapse',
       'Spikes': 'action potential, Hodgkin-Huxley model',
       'Simpler neurons': 'integrate-and-fire model, firing rate',
@@ -689,7 +689,7 @@ const courses = {
     answer: 'Our eyes get most of their sense of brightness from green light, so extra green detail makes the whole photo look sharper. Software fills in the missing colors.',
     prerequisites: ['Image processing'],
     chapters: {
-      'Why computational photography?': '',
+      'More than the lens can see': 'computational photography, photographic film, image pipeline',
       'From light to numbers': 'image sensor, Bayer filter (color filter array), demosaicing, raw photo',
       'Exposure and noise': 'exposure, shutter speed, shot noise',
       'Focus': 'autofocus, depth of field, focus stacking',
@@ -712,7 +712,7 @@ const courses = {
     answer: 'Squash and stretch. The ball flattens when it lands and gets longer when it moves fast, so it feels soft and alive.',
     prerequisites: ['Computer graphics'],
     chapters: {
-      'Why computer animation?': '',
+      'Bringing drawings to life': 'persistence of vision, frame rate, cel animation, stop motion',
       'Principles of animation': 'squash and stretch, anticipation, timing',
       'Keyframes and interpolation': 'keyframe, in-between frame, easing curve',
       'Rotations and quaternions': 'quaternion, gimbal lock, spherical interpolation',
@@ -734,7 +734,7 @@ const courses = {
     answer: 'Memory arrives in chunks of neighboring values. If the table is stored by rows, going along a row uses the whole chunk, while jumping down a column wastes most of it.',
     prerequisites: ['Digital logic', 'Programming'],
     chapters: {
-      'Why computer architecture?': '',
+      'What makes a computer fast?': 'stored program (von Neumann architecture), microprocessor, clock rate, microarchitecture',
       'Instruction sets': 'machine code, instruction set architecture, opcode, RISC, CISC',
       'Assembly language': 'assembly language, operand, addressing mode',
       'Functions and the call stack': 'subroutine, stack frame, calling convention, return address',
@@ -757,7 +757,7 @@ const courses = {
     answer: 'No. It copied the bias in the old decisions. Amazon dropped an experimental hiring tool for this reason.',
     prerequisites: ['Data literacy', 'Digital literacy'],
     chapters: {
-      'Why computer ethics?': '',
+      'We can build it, but should we?': 'computer ethics, moral responsibility, unintended consequence',
       'Ways to reason about right and wrong': 'ethical framework, stakeholder, consequence',
       'Privacy and surveillance': 'surveillance, data broker, terms of service, informed consent',
       'Unfair algorithms': 'algorithmic bias, fairness, transparency',
@@ -780,7 +780,7 @@ const courses = {
     answer: "Three points always lie in one flat plane, so a triangle can't be bent. That keeps the math simple and lets chips draw huge numbers of them.",
     prerequisites: ['Linear algebra', 'Programming'],
     chapters: {
-      'Why computer graphics?': '',
+      'Pictures made by calculation': 'computer graphics, raster graphics, vector graphics, computer-generated imagery (CGI)',
       'Pixels and color': 'pixel, RGB, frame buffer, gamma',
       'Drawing lines and triangles': 'rasterization, barycentric coordinates, antialiasing',
       'Transformations': 'homogeneous coordinates, transformation matrix',
@@ -803,7 +803,7 @@ const courses = {
     answer: "It usually skips the missing pieces. Calls mostly use UDP, which doesn't wait for lost packets, because a late picture is worse than a small glitch.",
     prerequisites: ['Programming'],
     chapters: {
-      'Why computer networks?': '',
+      'How the world got connected': 'packet switching, circuit switching, bandwidth, internetwork',
       'Layers and protocols': 'protocol, packet, network layer, header, OSI model',
       'Links, Ethernet and Wi-Fi': 'MAC address, Ethernet frame, switch, wireless link, local area network, wide area network, network topology',
       'IP addresses': 'IP address, subnet, IPv6, network address translation, port forwarding, DHCP, IP geolocation',
@@ -826,7 +826,7 @@ const courses = {
     answer: 'You can, if a small, well-tested program has checked every step. What people still have to read is the statement, to be sure that it says what they think it says.',
     prerequisites: ['Mathematical logic', 'Programming'],
     chapters: {
-      'Why computer proofs?': '',
+      'Proofs too long to read': 'computer-assisted proof, Kepler conjecture, formalized mathematics',
       'Proofs by checking cases': 'proof by exhaustion, exhaustive search, symmetry reduction',
       'Writing statements a computer can read': 'proof assistant (interactive theorem prover), formal statement',
       'Proving step by step': 'proof tactic, proof goal, lemma',
@@ -849,7 +849,7 @@ const courses = {
     answer: 'They see it in slightly different places, like your two eyes. The bigger the shift, the closer the object.',
     prerequisites: ['Deep learning', 'Image processing'],
     chapters: {
-      'Why computer vision?': '',
+      'Teaching machines to see': 'computer vision, image recognition, hand-made feature, semantic gap',
       'Features and matching': 'corner, SIFT, feature descriptor, RANSAC',
       'Architectures for image classification': 'ImageNet, residual network, vision transformer',
       'Object detection': 'detection box, anchor box, non-maximum suppression, face detection (Viola-Jones algorithm)',
@@ -871,7 +871,7 @@ const courses = {
     answer: "In a way, the program. Ada Lovelace published one for Charles Babbage's planned Analytical Engine in 1843, about a century before the first electronic computers.",
     prerequisites: ['Digital literacy'],
     chapters: {
-      'Why computing history?': '',
+      'What counts as a computer?': 'human computer, analog computer, digital computer, general-purpose computer',
       'Counting tools': 'tally marks, abacus, Antikythera mechanism, slide rule',
       'Mechanical calculators': 'Pascaline, punched card, Jacquard loom',
       'Babbage and Lovelace': 'Difference Engine, Analytical Engine, Ada Lovelace, first program',
@@ -894,8 +894,8 @@ const courses = {
     answer: 'They add up many small, independent effects. The central limit theorem says such sums get close to a normal distribution, almost whatever the parts look like.',
     prerequisites: ['Multivariable calculus', 'Probability'],
     chapters: {
-      'Why continuous probability?': '',
-      'Continuous random variables': "probability density function, uniform distribution, percentile, Buffon's needle",
+      "Chances you can't count": "geometric probability, Buffon's needle, Bertrand paradox",
+      'Continuous random variables': 'probability density function, uniform distribution, percentile',
       'The normal density': 'normal density, Gaussian integral, standard normal variable',
       'Other continuous distributions': 'exponential distribution, gamma distribution (gamma function), beta distribution, memoryless property',
       'Joint distributions': 'joint density, marginal distribution, independent random variables',
@@ -917,7 +917,7 @@ const courses = {
     answer: 'You react to old information. With a delay, strong corrections overshoot, and the temperature swings back and forth. Controllers have to be tuned to avoid this.',
     prerequisites: ['Classical mechanics', 'Dynamical systems', 'Programming'],
     chapters: {
-      'Why control theory?': '',
+      'Keeping things steady': 'control system, centrifugal governor, controller, disturbance',
       'Feedback': 'open loop, closed loop, negative feedback, positive feedback, error signal, setpoint',
       'Transfer functions': 'transfer function, block diagram, poles and zeros',
       'Step responses': 'rise time, overshoot, settling time, steady-state error',
@@ -940,7 +940,7 @@ const courses = {
     answer: 'In a convex problem every local minimum is also a global one. If no small step helps, no big step does either.',
     prerequisites: ['Optimization'],
     chapters: {
-      'Why convex optimization?': '',
+      'Problems with a single valley': 'convex problem (convex program), optimality certificate, tractable problem',
       'Recognizing convexity': 'epigraph, convexity-preserving operation',
       'Conjugate functions': "convex conjugate, Fenchel's inequality",
       'Standard problem forms': 'quadratic program, second-order cone program',
@@ -963,8 +963,8 @@ const courses = {
     answer: 'Yes. With Diffie-Hellman, each one mixes a private number into a public one. Listeners see the mixtures but have no practical way to undo them.',
     prerequisites: ['Number theory', 'Probability', 'Programming'],
     chapters: {
-      'Why cryptography?': '',
-      'Ciphers, randomness and one-time pads': 'cipher, encryption key, Caesar cipher, Vigenère cipher, frequency analysis, one-time pad, perfect secrecy',
+      'Secrets, spies and codebreakers': "plaintext, ciphertext, cipher, Caesar cipher, codebreaking (cryptanalysis), Kerckhoffs's principle",
+      'Ciphers, randomness and one-time pads': 'encryption key, Vigenère cipher, frequency analysis, one-time pad, perfect secrecy',
       'Block and stream ciphers': 'symmetric key (symmetric encryption), AES, substitution-permutation network, Feistel network, mode of operation (modes of operation), stream cipher, nonce',
       'Hash functions': 'cryptographic hash, SHA-256, collision resistance, length extension attack, sponge construction',
       'Message authentication': 'message authentication code, HMAC, authenticated encryption (Galois counter mode)',
@@ -986,7 +986,7 @@ const courses = {
     answer: "Someone may have left it there on purpose. Curious people plug it in, and it can install malware. It's an old trick that still works.",
     prerequisites: ['Computer networks', 'Cryptography', 'Operating systems'],
     chapters: {
-      'Why cybersecurity?': '',
+      'Who attacks computers?': 'attacker (threat actor), hacker, cybercrime, Morris worm',
       'Threats and risk': 'confidentiality, integrity, availability, vulnerability, threat',
       'Passwords and authentication': 'password hashing, salt (salting), rainbow table, one-time password, multi-factor authentication, passkey, credential stuffing, dictionary attack',
       'Access control': 'access control list, role-based access, least privilege, biometrics (fingerprint recognition), Kerberos, physical security',
@@ -1008,7 +1008,7 @@ const courses = {
     answer: 'Yes. Add the text to a sample of each language and compress it. It shrinks most next to its own language, because they share the most patterns.',
     prerequisites: ['Data structures', 'Information theory'],
     chapters: {
-      'Why data compression?': '',
+      'Saying the same in fewer bits': 'lossless compression, lossy compression, compression ratio',
       'Simple tricks': 'run-length encoding, delta encoding, variable-length integer',
       'Repeated text in practice': 'LZ77 (sliding window compression), LZ78, DEFLATE (gzip)',
       'Sorting to compress': 'Burrows-Wheeler transform, move-to-front',
@@ -1031,12 +1031,12 @@ const courses = {
     answer: "No. Hot, sunny days cause both. Two things that move together don't have to cause each other.",
     prerequisites: ['Rational numbers'],
     chapters: {
-      'Why data literacy?': '',
+      'Answers hidden in numbers': 'data point, census, statistic, anecdotal evidence',
       'Questions and data collection': 'data set, survey, population, sample, categorical data, numerical data',
       'Tables': 'tally, frequency table, two-way table, pivot table',
       'Bar charts': 'bar chart, pictogram, axis, category',
       'Pie charts': 'sector, share of a whole',
-      'Line graphs': 'trend, data point',
+      'Line graphs': 'trend',
       'Mean, median and mode': 'mean, median, mode, average, outlier',
       'Range and spread': 'range of data, percentile, quartile, interquartile range (IQR), box plot',
       'Histograms': 'bin, distribution, skew (skewness)',
@@ -1054,10 +1054,10 @@ const courses = {
     answer: 'It finds people with similar taste, or hidden factors such as "likes slow thrillers", and combines their ratings.',
     prerequisites: ['Unsupervised learning'],
     chapters: {
-      'Why data mining?': '',
+      'Hidden gold in big data': 'big data, knowledge discovery, market basket analysis',
       'Finding similar items': 'Jaccard similarity, minhashing, shingling',
       'Frequent itemsets': 'association rule, Apriori algorithm',
-      'Computing across many machines': 'big data, map step, reduce step, data skew',
+      'Computing across many machines': 'map step, reduce step, data skew',
       'Data streams': 'sliding window, stream sampling, heavy hitter',
       'Link analysis': 'PageRank, hub and authority, link spam, search engine optimization',
       'Recommender systems': 'collaborative filtering, matrix factorization, tensor decomposition, cold-start problem',
@@ -1077,7 +1077,7 @@ const courses = {
     answer: 'Not necessarily. Birth date, gender and postal code together single out a large share of people, so records can often be matched to names.',
     prerequisites: ['Cryptography', 'Machine learning'],
     chapters: {
-      'Why data privacy?': '',
+      'The right to be let alone': 'right to privacy, privacy harm, contextual integrity',
       'Personal data and the law': 'GDPR, consent, data minimization, right to erasure',
       'Finding people in anonymous data': 're-identification, quasi-identifier, linkage attack',
       'Hiding in a group': 'k-anonymity, l-diversity',
@@ -1100,7 +1100,7 @@ const courses = {
     answer: "It doesn't read the whole list. A hash table computes where the name should be, and a sorted tree rules out about half of the names at every step.",
     prerequisites: ['Programming'],
     chapters: {
-      'Why data structures?': '',
+      'A place for everything': 'data structure, abstract data type, time-space trade-off',
       'Measuring cost': 'Big O notation, constant time, linear time, worst case',
       'Arrays and dynamic arrays': 'array, linear search, binary search, resizing, amortized cost, two-pointer technique',
       'Linked lists': 'node, pointer, singly linked list, doubly linked list',
@@ -1123,7 +1123,7 @@ const courses = {
     answer: 'The bars. People judge length well but tend to underestimate differences in area, so bars usually beat bubbles.',
     prerequisites: ['Data literacy', 'Programming'],
     chapters: {
-      'Why data visualization?': '',
+      'Seeing what a table hides': "Anscombe's quartet, infographic, polar area chart (coxcomb)",
       'Data types and visual encoding': 'mark, visual channel, ordinal data, grammar of graphics',
       'How people see charts': 'graphical perception, preattentive processing, Gestalt principles',
       'Color in charts': 'color scale, heat map, diverging palette, color blindness',
@@ -1146,7 +1146,7 @@ const courses = {
     answer: "Each purchase runs as a transaction. The first to change the seat's row wins, and the other then sees that the seat is gone.",
     prerequisites: ['Operating systems', 'SQL'],
     chapters: {
-      'Why database systems?': '',
+      'Data that outlives programs': 'database management system, data independence, transaction processing',
       'Storage and caching': 'database page, buffer pool, eviction',
       'B-Trees and indexes': 'B-tree, B+ tree, clustered index, secondary index',
       'Log-structured storage': 'LSM tree, compaction, memtable, Bloom filter',
@@ -1169,7 +1169,7 @@ const courses = {
     answer: 'Nothing more. A chain of matrix multiplications is just one matrix. The bends between the layers are what make depth useful.',
     prerequisites: ['Machine learning'],
     chapters: {
-      'Why deep learning?': '',
+      'From one neuron to many layers': 'perceptron, deep neural network, XOR problem, learned feature',
       'Neural networks': 'neuron, layer, weight, bias term, activation function, ReLU, multilayer perceptron (MLP), universal approximation',
       'Backpropagation': 'backpropagation, computational graph, automatic differentiation (autograd), vanishing gradient, exploding gradient',
       'Optimizers': 'stochastic gradient descent, minibatch, momentum, Adam, learning rate schedule',
@@ -1192,7 +1192,7 @@ const courses = {
     answer: "One loop handles every click and every redraw. If a slow task blocks that loop, the window can't react or repaint until the task is done.",
     prerequisites: ['Data structures'],
     chapters: {
-      'Why desktop development?': '',
+      'From typed commands to windows': 'desktop metaphor, WIMP interface, desktop application',
       'Windows and events': 'event-driven programming, message loop, window manager',
       'Buttons, menus and layouts': 'widget, layout manager, dialog box, accessibility tree',
       'Drawing on the screen': 'drawing canvas, repaint, double buffering, vector graphics',
@@ -1215,7 +1215,7 @@ const courses = {
     answer: "Yes, at some moment. That's the mean value theorem: a smooth trip has to match its average speed at least once.",
     prerequisites: ['Analytic geometry'],
     chapters: {
-      'Why differential calculus?': '',
+      'How fast things change': 'instantaneous speed, slope of a curve, infinitesimal',
       'Limits': 'limit, one-sided limit, squeeze theorem',
       'Continuity and limits at infinity': 'continuous function, discontinuity, intermediate value theorem, limit at infinity',
       'Rates of change and the derivative': 'derivative, secant line, tangent to a curve, instantaneous rate of change, differentiable',
@@ -1238,7 +1238,7 @@ const courses = {
     answer: "Marching in rhythm can push a bridge at its natural frequency, and each step adds to the swing. That's resonance.",
     prerequisites: ['Integral calculus'],
     chapters: {
-      'Why differential equations?': '',
+      'Laws that describe change': 'differential equation, order of a differential equation, initial value problem',
       "Direction fields and Euler's method": "ordinary differential equation, initial condition, direction field, Euler's method, improved Euler's method (Heun's method)",
       'Separable equations': 'separable equation, implicit solution',
       'Linear equations, existence and uniqueness': 'integrating factor, existence, uniqueness',
@@ -1260,7 +1260,7 @@ const courses = {
     answer: "A sphere is curved and paper isn't. Gauss proved that bending never changes this kind of curvature, so no flat map can keep all distances right.",
     prerequisites: ['Differential equations', 'Vector calculus'],
     chapters: {
-      'Why differential geometry?': '',
+      'Measuring a curved world': 'non-Euclidean geometry, parallel postulate, geodesy',
       'Curves in space': 'Frenet frame, torsion',
       'Parametrized surfaces': 'coordinate patch, tangent space, first fundamental form',
       'Curvature of surfaces': 'principal curvature, Gaussian curvature, mean curvature',
@@ -1269,7 +1269,7 @@ const courses = {
       'The Gauss-Bonnet theorem': 'geodesic triangle, angle excess, Gauss-Bonnet theorem',
       'Manifolds': 'manifold, chart, smooth map',
       'Differential forms': 'tensor, differential form, exterior derivative',
-      'Riemannian metrics': 'Riemannian metric, hyperbolic geometry, non-Euclidean geometry',
+      'Riemannian metrics': 'Riemannian metric, hyperbolic geometry',
       'Parallel transport': 'connection, covariant derivative, Riemann curvature tensor',
       'Lie groups': 'Lie group, Lie algebra, rotation group',
     },
@@ -1283,11 +1283,11 @@ const courses = {
     answer: 'Each phone gets its own small slices of frequency and time, handed out again about a thousand times a second. Receivers pick out only the slices meant for them.',
     prerequisites: ['Information theory', 'Signal processing'],
     chapters: {
-      'Why digital communication?': '',
+      'From Morse code to 5G': 'telegraph, Morse code, transmitter, receiver, wireless communication',
       'Turning bits into signals': 'transmitted symbol, pulse shaping, intersymbol interference',
       'Modulation': 'modulation, carrier wave, phase-shift keying, quadrature amplitude modulation (QAM), software-defined radio',
       'Noise and detection': 'additive noise, matched filter, bit error rate',
-      'Antennas and radio waves': 'wireless communication, antenna, path loss, radio spectrum, radio license',
+      'Antennas and radio waves': 'antenna, path loss, radio spectrum, radio license',
       'Echoes and fading': 'multipath, fading, channel equalization',
       'Many carriers at once': 'OFDM (orthogonal frequency-division multiplexing), subcarrier, cyclic prefix',
       'Sharing the air': 'multiple access, ALOHA protocol (ALOHAnet), carrier sensing (CSMA), hidden terminal problem',
@@ -1306,7 +1306,7 @@ const courses = {
     answer: 'Yes, if you fold the paper first. The fold-and-cut theorem says that this works for every shape made of straight lines.',
     prerequisites: ['Analytic geometry', 'Physical computing'],
     chapters: {
-      'Why digital fabrication?': '',
+      'A factory on your desk': 'additive manufacturing, subtractive manufacturing, rapid prototyping, mass customization',
       'Drawing parts that fit': 'sketch constraint, fit tolerance, kerf',
       'Designs with parameters': 'parametric design, constructive solid geometry',
       'Getting ready to print': 'slicing software (slicer), support structure, infill, watertight mesh',
@@ -1329,7 +1329,7 @@ const courses = {
     answer: 'Often not right away. Many systems only mark its space as free, so the photo can be recovered until something overwrites it.',
     prerequisites: ['Cybersecurity'],
     chapters: {
-      'Why digital forensics?': '',
+      'Clues that computers leave': "digital evidence, Locard's exchange principle, digital investigation",
       'Handling evidence': 'chain of custody, admissible evidence, expert witness',
       'Copying a disk': 'disk image, write blocker, hash verification',
       'Recovering deleted files': 'file carving, slack space, metadata',
@@ -1352,7 +1352,7 @@ const courses = {
     answer: 'The long one. Each extra word multiplies the number of possible guesses, so length beats odd symbols.',
     prerequisites: [],
     chapters: {
-      'Why digital literacy?': '',
+      'Living with computers': 'digital device, app (application), user account',
       'Parts of a computer': 'hardware, software, processor, memory, storage, input, output',
       'Files and folders': 'file, folder, file type, copy and paste, keyboard shortcut, backup',
       'How computers store everything': 'zeros and ones, byte, megabyte, digital photo',
@@ -1375,7 +1375,7 @@ const courses = {
     answer: 'With NAND gates. Joined in the right way they make NOT, AND and OR, and those are enough to build everything else.',
     prerequisites: ['Algebra'],
     chapters: {
-      'Why digital logic?': '',
+      'Circuits that make decisions': 'digital circuit, digital signal, switching circuit, relay',
       'Bits and data representation': "bit, binary, hexadecimal, two's complement, ASCII, Unicode (code point), UTF-8, integer overflow",
       'Boolean algebra': "AND, OR, NOT, De Morgan's laws",
       'Logic gates': 'logic gate, NAND, XOR, transistor',
@@ -1398,10 +1398,10 @@ const courses = {
     answer: 'It depends on your ruler. A shorter ruler follows more bays and rocks, so the answer keeps growing. Every map has to choose a level of detail.',
     prerequisites: ['Data visualization', 'SQL', 'Trigonometry'],
     chapters: {
-      'Why digital maps?': '',
+      'A live map in every pocket': 'cartography, geographic information system (GIS), spatial data, thematic map',
       'Places as numbers': 'latitude and longitude, great circle, geodetic datum',
       'Flattening the Earth': 'Mercator projection, equal-area projection, local grid',
-      'Layers of a map': 'geographic information system (GIS), vector layer, raster layer',
+      'Layers of a map': 'vector layer, raster layer',
       'Questions about places': 'spatial query, spatial join, buffer zone',
       'Finding places fast': 'spatial index, geohash',
       'From address to dot': 'geocoding, map matching',
@@ -1421,7 +1421,7 @@ const courses = {
     answer: 'At the same height, the O would look too small. Designers let round letters stick out a little so that all of them look equal.',
     prerequisites: ['Computer graphics'],
     chapters: {
-      'Why digital typography?': '',
+      'From metal letters to fonts': 'movable type, typesetting, legibility, digital font',
       'Parts of a letter': 'typeface (font), serif, baseline, x-height',
       'Letters as curves': 'glyph, letter outline, overshoot',
       'Drawing small letters': 'text rendering, font hinting, subpixel rendering, bitmap font',
@@ -1444,7 +1444,7 @@ const courses = {
     answer: "Yes, for certain. A head has at most a few hundred thousand hairs and London has millions of people, so some have to share a number. That's the pigeonhole principle.",
     prerequisites: ['Probability'],
     chapters: {
-      'Why discrete mathematics?': '',
+      'Things that come in steps': 'discrete quantity, continuous quantity, seven bridges of Königsberg',
       'Logic': 'proposition, truth table, implication, contrapositive, quantifier',
       'Proofs': 'direct proof, proof by contradiction, proof by cases, conjecture (Collatz conjecture)',
       'Sets': 'set, subset, union, intersection, power set',
@@ -1467,7 +1467,7 @@ const courses = {
     answer: 'No. Neither can tell which of the other two is lying. You need more than three times as many generals as traitors, so four can cope with one.',
     prerequisites: ['Algorithms', 'Distributed systems'],
     chapters: {
-      'Why distributed algorithms?': '',
+      'Agreeing without a boss': 'distributed algorithm, coordination problem, local view',
       'Models of networks': 'synchronous model, asynchronous model, communication round, message complexity',
       'Electing a leader': 'leader election, ring of processes, symmetry breaking',
       'Trees across a network': 'network flooding, convergecast, synchronizer',
@@ -1490,7 +1490,7 @@ const courses = {
     answer: 'No. However many confirmations they send, the last one might be lost. Computers on an unreliable network face the same problem.',
     prerequisites: ['Computer networks', 'Database systems'],
     chapters: {
-      'Why distributed systems?': '',
+      'Many computers, one system': 'distributed system, single point of failure, scalability, fault tolerance',
       'Messages, failures and timeouts': 'remote procedure call, serialization, two generals problem, timeout, exponential backoff, partial failure, network partition',
       'Time and ordering': 'clock drift, clock synchronization (Network Time Protocol), happens-before relation, Lamport clock, vector clock',
       'Replication': 'replica (database replication), leader, failover, quorum',
@@ -1513,7 +1513,7 @@ const courses = {
     answer: 'The atmosphere is chaotic. Tiny measurement errors keep growing, so after about two weeks a daily forecast is little better than a guess.',
     prerequisites: ['Differential equations', 'Multivariable calculus'],
     chapters: {
-      'Why dynamical systems?': '',
+      'Can we predict the future?': 'deterministic system, three-body problem, time evolution',
       'Systems of first-order equations': 'state vector, coupled equations',
       'Matrix exponentials': 'matrix exponential, linear system',
       'Phase portraits': 'phase plane, trajectory, nullcline',
@@ -1522,7 +1522,7 @@ const courses = {
       'Limit cycles': 'limit cycle, Poincaré-Bendixson theorem',
       'Bifurcations': 'bifurcation, bifurcation diagram, tipping point',
       'Discrete maps': 'iterated map, logistic map, Feigenbaum constant, fixed point, cobweb diagram',
-      'Chaos': 'sensitive dependence, butterfly effect, three-body problem, Lorenz system, Lyapunov exponent',
+      'Chaos': 'sensitive dependence, butterfly effect, Lorenz system, Lyapunov exponent',
       'Fractals and strange attractors': 'fractal dimension, strange attractor, Mandelbrot set',
     },
   },
@@ -1535,7 +1535,7 @@ const courses = {
     answer: "A changing current in the pad makes a changing magnetic field, which drives a current through a coil in the phone. That's induction.",
     prerequisites: ['Classical mechanics', 'Differential equations', 'Vector calculus'],
     chapters: {
-      'Why electromagnetism?': '',
+      'From lodestones to radio': 'static electricity, magnetic pole, fundamental force',
       'Electric charge and fields': "electric charge, Coulomb's law, electric field, dipole",
       "Gauss's law": "electric flux, Gauss's law",
       'Electric potential': 'voltage, electric potential energy, equipotential surface',
@@ -1558,7 +1558,7 @@ const courses = {
     answer: "Being fast on average doesn't help if one slow moment comes during the crash. The system needs a guaranteed worst-case time, even when it's busy.",
     prerequisites: ['Physical computing', 'Systems programming'],
     chapters: {
-      'Why embedded systems?': '',
+      'Computers you never notice': 'embedded system, firmware, cyber-physical system, Apollo Guidance Computer',
       'Inside a microcontroller': 'flash memory, peripheral, datasheet',
       'Programming without an operating system': 'bare metal, startup code, volatile variable',
       'Interrupts and timers': 'interrupt service routine, hardware timer, watchdog',
@@ -1568,7 +1568,7 @@ const courses = {
       'Real-time scheduling': 'deadline, rate-monotonic scheduling, priority inversion, worst-case execution time',
       'Low power': 'sleep mode, energy budget',
       'Connected devices': 'MQTT, Bluetooth Low Energy, gateway',
-      'Updates in the field': 'firmware, bootloader, over-the-air update, secure boot',
+      'Updates in the field': 'bootloader, over-the-air update, secure boot',
       'Safety': 'fail-safe, hazard analysis, safety standard',
     },
   },
@@ -1581,7 +1581,7 @@ const courses = {
     answer: 'About 42. Each fold doubles the thickness, so 0.1 millimeters becomes more than 400,000 kilometers.',
     prerequisites: ['Functions'],
     chapters: {
-      'Why exponential functions?': '',
+      'Growth that keeps speeding up': 'exponential function, repeated doubling (wheat and chessboard problem), logarithm table',
       'Graphs of exponential functions': 'growth factor, growth rate, exponential growth, exponential decay, horizontal asymptote',
       'Compound interest and the number e': 'compound interest, continuous compounding, e',
       'Logarithms': 'logarithm, common logarithm, natural logarithm',
@@ -1602,7 +1602,7 @@ const courses = {
     answer: 'The hollow ship pushes aside much more water. It floats once the water it pushes aside weighs as much as the ship.',
     prerequisites: ['Classical mechanics', 'Differential equations', 'Vector calculus'],
     chapters: {
-      'Why fluid mechanics?': '',
+      'Air and water in motion': 'fluid, density, continuum assumption',
       'Pressure and buoyancy': "hydrostatic pressure, buoyancy, Archimedes' principle",
       'Flow': 'streamline, flow rate, incompressible flow',
       "Bernoulli's equation": "Bernoulli's principle, Venturi effect",
@@ -1625,8 +1625,8 @@ const courses = {
     answer: 'They split space into cells or particles and solve the equations of flow for each one, step by step. A single shot can take hours or days to compute.',
     prerequisites: ['Fluid mechanics', 'Partial differential equations', 'Physics-based simulation'],
     chapters: {
-      'Why fluid simulation?': '',
-      'Grids and advection': 'computational fluid dynamics, staggered grid, advection, numerical dissipation',
+      'Water, smoke and weather on a computer': 'computational fluid dynamics, numerical weather prediction, virtual wind tunnel',
+      'Grids and advection': 'staggered grid, advection, numerical dissipation',
       'Pressure and incompressibility': 'pressure projection, Poisson solver',
       'Viscosity and boundaries': 'solid boundary, implicit viscosity',
       'Smoke and fire': 'vorticity confinement, combustion model',
@@ -1648,7 +1648,7 @@ const courses = {
     answer: 'They build a mathematical model of it and let a computer check every state the model can reach. Model checkers have found serious bugs that testing missed.',
     prerequisites: ['Computer proofs', 'Programming languages'],
     chapters: {
-      'Why formal verification?': '',
+      'Proving that software works': 'formal method, safety-critical system, proof of correctness',
       'Specifications': 'specification, precondition, postcondition',
       'Hoare logic': 'Hoare triple, loop invariant, partial correctness, total correctness',
       'Generating proof conditions': 'weakest precondition, verification condition',
@@ -1671,7 +1671,7 @@ const courses = {
     answer: 'It splits the sound into its frequencies and compares the strongest peaks over time with a database of songs. The splitting is a Fourier transform.',
     prerequisites: ['Infinite series', 'Linear algebra'],
     chapters: {
-      'Why Fourier analysis?': '',
+      'Every sound is a mix of waves': 'sinusoid, time domain, frequency domain',
       'Frequencies and complex exponentials': 'angular frequency, phasor, harmonic',
       'Fourier series': 'Fourier series, Fourier coefficient, square wave',
       'Orthogonality and convergence': "orthogonal functions, Gibbs phenomenon, Parseval's theorem",
@@ -1693,7 +1693,7 @@ const courses = {
     answer: 'Infinitely many. The waves in a Fourier series are all at right angles to each other, which is why each one can be found separately.',
     prerequisites: ['Measure theory'],
     chapters: {
-      'Why functional analysis?': '',
+      'Functions as points in a space': 'function space, infinite-dimensional space, integral equation',
       'Normed spaces': 'normed space, equivalent norms',
       'Banach spaces': 'Banach space, complete function space',
       'Hilbert spaces': 'Hilbert space, projection theorem, Riesz representation theorem',
@@ -1716,7 +1716,7 @@ const courses = {
     answer: 'No. Start with 5: the first gives 16 and the second gives 13. When you combine functions, order matters.',
     prerequisites: ['Polynomials'],
     chapters: {
-      'Why functions?': '',
+      'One thing depends on another': 'independent variable, dependent variable, mathematical model',
       'Functions, domain and range': 'function, domain, range, f(x) notation, vertical line test',
       'Graphs and their features': 'increasing, decreasing, turning point, even function, odd function, average rate of change',
       'Piecewise functions and transformations': 'piecewise function, horizontal shift, vertical stretch',
@@ -1739,7 +1739,7 @@ const courses = {
     answer: "To feel fair. Players often press the button slightly late, so designers allow a few extra frames. It's called coyote time.",
     prerequisites: ['Analytic geometry', 'Programming'],
     chapters: {
-      'Why game development?': '',
+      'From Pong to online worlds': 'arcade game, game genre, game designer, indie game',
       'The game loop': 'game loop, frame, delta time, input handling',
       'Sprites and animation': 'sprite sheet, animation frame, tile map, parallax scrolling, tween (tweening)',
       'Movement': 'gravity in games, easing, coyote time',
@@ -1762,7 +1762,7 @@ const courses = {
     answer: "If everyone reasons perfectly, 0. That's the Nash equilibrium. Real people don't go that far, so a small number above 0 usually wins.",
     prerequisites: ['Probability'],
     chapters: {
-      'Why game theory?': '',
+      'When your best choice depends on others': 'rational player, strategic interaction, cooperative game',
       'Games and strategies': "strategy, payoff matrix, dominant strategy, prisoner's dilemma",
       'Nash equilibrium': 'best response, Nash equilibrium, coordination game',
       'Mixed strategies': 'mixed strategy, indifference',
@@ -1785,7 +1785,7 @@ const courses = {
     answer: 'In pure noise, neighboring points have nothing to do with each other. Clouds, hills and marble need smooth noise, where nearby points are alike.',
     prerequisites: ['Analytic geometry', 'Programming'],
     chapters: {
-      'Why generative art?': '',
+      'Can a program make art?': 'generative art, algorithmic art, computer art, authorship',
       'Drawing with rules': 'creative coding, repetition and variation, rule-based art',
       'Choosing colors': 'color harmony, color gradient, limited palette',
       'Chance and noise': 'random choice, smooth noise, flow field',
@@ -1808,7 +1808,7 @@ const courses = {
     answer: 'It learned to remove a little noise from noisy photos. Start from pure noise, repeat that step many times, and a new picture appears.',
     prerequisites: ['Deep learning', 'Information theory', 'Stochastic processes'],
     chapters: {
-      'Why generative models?': '',
+      'Machines that create': 'generative model, discriminative model, sampling from a model, deepfake',
       'Autoregressive models': 'autoregressive model, masked convolution, teacher forcing',
       'Variational autoencoders': 'autoencoder, latent space, variational autoencoder, reparameterization trick',
       'Generative adversarial networks': 'generator network, discriminator, mode collapse',
@@ -1831,7 +1831,7 @@ const courses = {
     answer: 'Yes. The gap is 1 / (2π) meters, about 16 centimeters, no matter how big the planet is.',
     prerequisites: ['Algebra', 'Shapes'],
     chapters: {
-      'Why geometry?': '',
+      'From measuring land to proving facts': "Euclidean geometry, Euclid's Elements, deductive reasoning",
       'Points, lines and angles': 'line segment, ray, vertical angles, supplementary angles, bisector',
       'Logic and geometric proof': 'axiom, theorem, if-then statement, converse, counterexample',
       'Triangles and congruence': 'congruent, triangle inequality, SSS, SAS, ASA',
@@ -1853,7 +1853,7 @@ const courses = {
     answer: 'Cut the surface along hidden seams and flatten the pieces so that angles or areas change as little as possible.',
     prerequisites: ['Computer graphics', 'Differential geometry', 'Numerical methods'],
     chapters: {
-      'Why geometry processing?': '',
+      'From car bodies to 3D prints': 'triangle mesh, geometry processing pipeline, computer-aided design',
       'Mesh data structures': 'half-edge structure, manifold mesh',
       'Curvature on meshes': 'discrete curvature, angle defect',
       'Smoothing': 'cotangent Laplacian, mesh smoothing',
@@ -1876,14 +1876,14 @@ const courses = {
     answer: "No. In 1736 Euler saw that passing through an area uses two bridges, one in and one out. All four areas had an odd number of bridges, so it can't work.",
     prerequisites: ['Algorithms'],
     chapters: {
-      'Why graph algorithms?': '',
+      'Networks everywhere': 'modeling with graphs, sparse graph, dense graph, implicit graph',
       'Connectivity and bridges': 'strongly connected component, articulation point, bridge in a graph',
       'Shortest paths between all pairs': "Floyd-Warshall algorithm, Johnson's algorithm",
       'Fast route finding': 'A* search, contraction hierarchy',
       'Maximum flow': 'flow network, augmenting path, residual graph',
       'Minimum cuts': 'cut, max-flow min-cut theorem',
       'Matching': 'bipartite graph, maximum matching, assignment problem',
-      'Tours and routes': 'Eulerian path (seven bridges of Königsberg), Hamiltonian path, Hamiltonian cycle, traveling salesperson problem (traveling salesman problem)',
+      'Tours and routes': 'Eulerian path, Hamiltonian path, Hamiltonian cycle, traveling salesperson problem (traveling salesman problem)',
       'Centrality and communities': 'betweenness centrality, community detection, modularity, graph Laplacian (spectral graph theory)',
       'Very large graphs': 'graph partitioning, graph compression',
     },
@@ -1897,7 +1897,7 @@ const courses = {
     answer: 'It treats roads as a graph. Each road passes what it knows to its neighbors, so a jam two streets away shows up in the prediction for yours.',
     prerequisites: ['Deep learning', 'Graph algorithms'],
     chapters: {
-      'Why graph neural networks?': '',
+      'Learning from connections': 'graph neural network, relational data, node classification, graph classification',
       'Features of graphs': 'node feature, graph kernel',
       'Node embeddings': 'node embedding, random-walk embedding',
       'Passing messages between nodes': 'message passing, neighborhood aggregation, graph convolution',
@@ -1920,7 +1920,7 @@ const courses = {
     answer: 'By timing. Data that was used recently loads faster, so measuring how long memory takes reveals what the first program touched.',
     prerequisites: ['Cybersecurity'],
     chapters: {
-      'Why hardware security?': '',
+      'When the chip itself leaks': 'side channel, physical attack, hardware vulnerability, compromising emanations (TEMPEST)',
       'Secrets in timing': 'timing attack, constant-time code',
       'Spying through the cache': 'cache side channel, flush and reload, prime and probe',
       'Processors that guess ahead': 'transient execution attack, Spectre, Meltdown',
@@ -1943,13 +1943,13 @@ const courses = {
     answer: 'A handle invites pulling and a flat plate invites pushing. When the shape says one thing and the sign another, the shape often wins.',
     prerequisites: ['Data literacy', 'Programming'],
     chapters: {
-      'Why human-computer interaction?': '',
+      'Designing for people': 'user interface, usability, user-centered design, ergonomics (human factors)',
       'Perception and attention': 'visual attention, change blindness, optical illusion',
       'Memory and mental models': 'mental model, cognitive load, affordance',
       'Understanding users': 'user experience (UX), user interview, contextual inquiry, persona',
       'Tasks and requirements': 'task analysis, usage scenario',
       'Sketching and prototyping': 'wireframe, paper prototype',
-      'Layout and visual design': 'user interface, visual hierarchy, typography, contrast',
+      'Layout and visual design': 'visual hierarchy, typography, contrast',
       'Navigation and feedback': 'feedback to the user, undo, information architecture',
       'Accessibility': 'assistive technology, screen reader, inclusive design, WCAG',
       'Usability testing': 'usability test, think-aloud, heuristic evaluation',
@@ -1966,7 +1966,7 @@ const courses = {
     answer: 'The phone takes many quick shots, lines them up and averages them. The scene stays the same while the random noise cancels out.',
     prerequisites: ['Signal processing'],
     chapters: {
-      'Why image processing?': '',
+      'Seeing more in a picture': 'image enhancement, image analysis, medical imaging',
       'Digital images': 'image resolution, grayscale, color depth, dithering (error diffusion)',
       'Brightness and contrast': 'histogram equalization, gamma correction, tone curve',
       'Color spaces': 'HSV, YCbCr, white balance',
@@ -1989,9 +1989,9 @@ const courses = {
     answer: 'As far as you like, with enough blocks. The overhang grows like 1/2 + 1/4 + 1/6 + …, which never stops growing, though very slowly.',
     prerequisites: ['Integral calculus'],
     chapters: {
-      'Why infinite series?': '',
+      'Sums that never end': "infinite sum, Zeno's paradox, Basel problem",
       'Sequences and limits': 'convergent sequence, bounded sequence, monotone sequence',
-      'Infinite and geometric series': "Zeno's paradox, partial sum, convergence, divergence, harmonic series",
+      'Infinite and geometric series': 'partial sum, convergence, divergence, harmonic series',
       'The integral test': 'integral test, p-series',
       'Comparison tests': 'comparison test, limit comparison test',
       'Alternating series': 'alternating series, absolute convergence, conditional convergence',
@@ -2010,7 +2010,7 @@ const courses = {
     answer: "It doesn't read them at that moment. It made an index beforehand, like the one at the back of a book, that lists the pages for every word.",
     prerequisites: ['Machine learning'],
     chapters: {
-      'Why information retrieval?': '',
+      'One right page among billions': 'information need, relevance, document collection, card catalog',
       'Indexing text': 'inverted index, posting list, stemming, stop word',
       'Boolean search': 'Boolean query, phrase query',
       'Ranking by words': 'TF-IDF, BM25, vector space model',
@@ -2033,7 +2033,7 @@ const courses = {
     answer: "Compression removes patterns. A zip file has almost none left: it looks like random bits, and those can't be squeezed further.",
     prerequisites: ['Continuous probability', 'Programming'],
     chapters: {
-      'Why information theory?': '',
+      'Can information be measured?': "Shannon's communication model, information source, redundancy in a message",
       'Information and surprise': 'information content, surprise, bit as a unit of information',
       'Entropy': 'entropy (Shannon entropy), source coding theorem',
       'Prefix codes and Huffman coding': 'prefix code, Huffman code, Kraft inequality',
@@ -2056,7 +2056,7 @@ const courses = {
     answer: 'Add up speed × time over tiny time steps. That sum is an integral: the area under the speed curve.',
     prerequisites: ['Differential calculus'],
     chapters: {
-      'Why integral calculus?': '',
+      'Adding up tiny pieces': 'method of exhaustion, area under a curve, accumulated change',
       'Antiderivatives': 'antiderivative, indefinite integral, constant of integration',
       'Areas and the definite integral': 'Riemann sum, definite integral, integrand, limits of integration',
       'The fundamental theorem of calculus': 'fundamental theorem of calculus, accumulation function, net change',
@@ -2078,7 +2078,7 @@ const courses = {
     answer: 'Probably not. The question is at least as hard as thousands of famous hard problems. A fast method for Mario would give you a fast method for all of them.',
     prerequisites: ['Optimization', 'Theory of computation'],
     chapters: {
-      'Why intractable problems?': '',
+      'Living with hard problems': 'intractable problem, exact algorithm, performance guarantee',
       'Greedy approximations': 'set cover, Christofides algorithm, load balancing problem',
       'As close as you like': 'approximation scheme (PTAS), rounding the input',
       'Rounding linear programs': 'linear programming relaxation, integrality gap, primal-dual method',
@@ -2101,7 +2101,7 @@ const courses = {
     answer: "It doesn't see letters. The word reaches the model as one or a few tokens, so it has to know the spelling instead of reading it.",
     prerequisites: ['Natural language processing', 'Reinforcement learning'],
     chapters: {
-      'Why large language models?': '',
+      'Guessing the next word': "large language model, Shannon's guessing game, model parameter, AI assistant",
       'Training data': 'web crawl, deduplication, data quality filter',
       'Pretraining at scale': 'generative pretrained transformer (GPT), next-token prediction, compute budget, emergent ability',
       'Inside a large model': 'rotary position embedding, grouped-query attention, smooth activation (GELU, SiLU), gated activation (SwiGLU), long context',
@@ -2124,7 +2124,7 @@ const courses = {
     answer: 'When there were many questions compared with how much the student could simply memorize. Learning theory makes this exact with sample size and model complexity.',
     prerequisites: ['Machine learning', 'Real analysis'],
     chapters: {
-      'Why learning theory?': '',
+      'Can learning be guaranteed?': 'generalization, learnability, problem of induction',
       'The PAC model': 'PAC learning, hypothesis class, sample complexity',
       'Generalization bounds': 'empirical risk minimization, generalization gap',
       'VC dimension': 'shattering, VC dimension, growth function',
@@ -2147,7 +2147,7 @@ const courses = {
     answer: 'It treated links as votes in a giant matrix. The scores, called PageRank, are an eigenvector of that matrix.',
     prerequisites: ['Analytic geometry'],
     chapters: {
-      'Why linear algebra?': '',
+      'Thousands of numbers at once': 'linearity, high-dimensional space, data vector',
       'Vectors, span and linear combinations': 'linear combination, span, linear independence, norm, zero vector',
       'Systems of linear equations': 'Gaussian elimination (row reduction), row echelon form, pivot, augmented matrix',
       'Matrices and matrix multiplication': 'matrix, matrix product, transpose, identity matrix',
@@ -2170,9 +2170,9 @@ const courses = {
     answer: 'Not yet. It may have memorized the answers. What counts is how well it does on data it has never seen.',
     prerequisites: ['Algorithms', 'Continuous probability', 'Statistics'],
     chapters: {
-      'Why machine learning?': '',
+      'Learning from examples': 'supervised learning, trained model, pattern recognition, statistical learning',
       'Preparing data': 'feature, label, data frame (pandas), data cleaning, missing value (missing data), imputation, feature scaling, one-hot encoding',
-      'Linear regression with gradient descent': 'supervised learning, loss function (cost function), gradient descent, learning rate, mean squared error',
+      'Linear regression with gradient descent': 'loss function (cost function), gradient descent, learning rate, mean squared error',
       'Classification and logistic regression': 'classifier, sigmoid, logit (log odds), softmax, cross-entropy loss, decision boundary, class imbalance, linear discriminant analysis',
       'Testing and overfitting': 'training set, test set, overfitting, data leakage, bias-variance tradeoff',
       'Measuring a classifier': 'confusion matrix, precision, recall (sensitivity), specificity, F1 score, ROC curve, AUC (area under the ROC curve)',
@@ -2193,13 +2193,13 @@ const courses = {
     answer: 'The world changed. New slang, prices or habits make live data differ from the training data. This is called drift.',
     prerequisites: ['Deep learning', 'Parallel computing'],
     chapters: {
-      'Why machine learning systems?': '',
+      'From two graphics cards to thousands': 'machine learning framework, AI accelerator (TPU), training cluster',
       'Building automatic differentiation': 'reverse mode, gradient tape',
       'Inside a tensor library': 'tensor library (PyTorch), tensor strides, broadcasting, lazy evaluation',
       'Compiling models': 'operator fusion, graph compiler',
       'Feeding data': 'data loader, prefetching, feature store',
       'Lower precision': 'mixed precision, post-training quantization',
-      'Training on many devices': 'data parallelism, model parallelism, pipeline parallelism, all-reduce',
+      'Training on many devices': 'data-parallel training, model parallelism, pipeline parallelism, all-reduce',
       'Memory and checkpoints': 'gradient checkpointing, training checkpoint',
       'Serving predictions': 'inference server, request batching, key-value cache',
       'Running on small devices': 'edge device, on-device model, tiny machine learning',
@@ -2216,7 +2216,7 @@ const courses = {
     answer: "Neither answer works: if it does, it doesn't, and if it doesn't, it does. Russell's paradox forced mathematicians to rebuild set theory on careful axioms.",
     prerequisites: ['Discrete mathematics'],
     chapters: {
-      'Why mathematical logic?': '',
+      'The rules of correct reasoning': "syllogism, liar paradox, Hilbert's program, formal system",
       'Propositional logic': 'tautology, satisfiable, logical equivalence',
       'Formal proofs': 'natural deduction, inference rule, sequent',
       'Resolution and satisfiability': 'conjunctive normal form, resolution, SAT solver, DPLL algorithm',
@@ -2239,10 +2239,10 @@ const courses = {
     answer: 'Zero. There are infinitely many fractions, but together they take up no length at all: they have measure zero.',
     prerequisites: ['Continuous probability', 'Real analysis'],
     chapters: {
-      'Why measure theory?': '',
+      'How big is a set of points?': 'problem of measure, Dirichlet function, non-measurable set (Vitali set)',
       'Sigma-algebras': 'sigma-algebra, Borel set, measurable set',
       'Measures': "measure, measure zero, outer measure, Carathéodory's extension theorem",
-      'Lebesgue measure': 'Lebesgue measure, Cantor set, non-measurable set, Hausdorff dimension',
+      'Lebesgue measure': 'Lebesgue measure, Cantor set, Hausdorff dimension',
       'Measurable functions': 'measurable function, simple function, almost everywhere',
       'The Lebesgue integral': 'Lebesgue integral, integrable function',
       'Convergence theorems': "monotone convergence theorem, Fatou's lemma, dominated convergence theorem",
@@ -2262,7 +2262,7 @@ const courses = {
     answer: 'Partly which hospital a picture came from. One hospital had many more pneumonia patients, so small marks that gave the hospital away were a handy shortcut.',
     prerequisites: ['Machine learning'],
     chapters: {
-      'Why medical computing?': '',
+      'Computers at the bedside': 'health informatics, diagnosis, clinical decision support, telemedicine',
       'Health records': 'electronic health record, medical code, interoperable records',
       'Seeing inside the body': 'computed tomography (CT scan), magnetic resonance imaging (MRI), image reconstruction',
       'Finding illness in images': 'medical image analysis, radiology, lesion detection, second reader',
@@ -2285,7 +2285,7 @@ const courses = {
     answer: "The phone's accelerometer measures movement many times a second. Steps make a steady rhythm of about two beats per second, and a bus ride doesn't.",
     prerequisites: ['Programming'],
     chapters: {
-      'Why mobile development?': '',
+      'A computer in every pocket': 'mobile operating system, touchscreen, personal digital assistant (PDA), app economy',
       'Your first app': 'emulator, native app, cross-platform app',
       'Screens and layouts': 'screen density, adaptive layout, safe area',
       'Navigation between screens': 'navigation stack, tab bar, deep link',
@@ -2308,7 +2308,7 @@ const courses = {
     answer: 'Opposite to the gradient, which points straight uphill. Repeating that step is gradient descent, the way neural networks learn.',
     prerequisites: ['Integral calculus', 'Linear algebra'],
     chapters: {
-      'Why multivariable calculus?': '',
+      'When many things change at once': 'function of several variables, three-dimensional space, everything else equal (ceteris paribus)',
       'Cross products, lines and planes': 'cross product, normal vector, equation of a plane',
       'Surfaces, limits and continuity': 'level curve, contour map, quadric surface',
       'Partial derivatives and tangent planes': 'partial derivative, tangent plane, linearization',
@@ -2331,7 +2331,7 @@ const courses = {
     answer: 'The trophy. Change "big" to "small" and it becomes the suitcase. Grammar can\'t tell you that, so a program needs to know something about the world.',
     prerequisites: ['Deep learning'],
     chapters: {
-      'Why natural language processing?': '',
+      'Computers that read and write': 'natural language, ambiguity, corpus',
       'Tokenization': 'token, vocabulary, subword, byte-pair encoding, glitch token',
       'Text classification': 'bag of words, sentiment analysis',
       'Tagging and parsing': 'part of speech, dependency tree',
@@ -2354,7 +2354,7 @@ const courses = {
     answer: "On average, yes, for most people. Popular people are on many friend lists, so they pull up the average of almost everyone. It's called the friendship paradox.",
     prerequisites: ['Graph algorithms'],
     chapters: {
-      'Why network science?': '',
+      'Six steps to anyone': "complex network, social network, Milgram's small-world experiment",
       'Measuring a network': 'degree distribution, network density, weighted link',
       'Small worlds': 'small-world network (six degrees of separation), clustering coefficient',
       'Random networks': 'random graph, giant component',
@@ -2377,10 +2377,10 @@ const courses = {
     answer: 'Sunday. Weekdays repeat every 7 days, and 1,000 leaves a remainder of 6 when you divide it by 7.',
     prerequisites: ['Polynomials'],
     chapters: {
-      'Why number theory?': '',
+      'The secret life of whole numbers': "Fermat's Last Theorem, Goldbach conjecture, twin prime, Diophantine equation",
       'Divisibility': 'divisor, division with remainder, perfect number',
       'The Euclidean algorithm': "greatest common divisor, Euclidean algorithm, Bézout's identity, continued fraction",
-      'Prime numbers': 'unique factorization, sieve of Eratosthenes, Mersenne prime, prime number theorem, Goldbach conjecture, Riemann hypothesis',
+      'Prime numbers': 'unique factorization, sieve of Eratosthenes, Mersenne prime, prime number theorem, Riemann hypothesis',
       'Modular arithmetic': 'modulo, congruence (clock arithmetic), residue class, modular inverse, repeated squaring (exponentiation by squaring), check digit (Luhn algorithm)',
       'Linear congruences and the Chinese remainder theorem': 'linear congruence, Chinese remainder theorem',
       "Fermat's and Euler's theorems": "Fermat's little theorem, Euler's totient function",
@@ -2388,7 +2388,7 @@ const courses = {
       'Primitive roots and discrete logarithms': 'primitive root, multiplicative order, discrete logarithm',
       'Quadratic residues': 'quadratic residue, Legendre symbol, quadratic reciprocity',
       'Finite fields': 'finite field, irreducible polynomial',
-      'Elliptic curves': "elliptic curve, point addition, Fermat's Last Theorem",
+      'Elliptic curves': 'elliptic curve, point addition',
     },
   },
   'Numerical methods': {
@@ -2400,7 +2400,7 @@ const courses = {
     answer: 'Computers store numbers in binary with limited digits. 0.1 has no exact binary form, just as 1/3 has no exact decimal one, so a tiny error shows up.',
     prerequisites: ['Differential equations', 'Infinite series', 'Linear algebra', 'Programming'],
     chapters: {
-      'Why numerical methods?': '',
+      'When no exact formula exists': "closed-form solution (analytical solution), approximate solution, Babylonian method for square roots (Heron's method)",
       'Floating-point numbers': 'floating-point number, fixed-point number, machine epsilon, rounding error, catastrophic cancellation, overflow',
       'Error and stability': 'absolute error, relative error, condition number, numerical stability, error propagation',
       'Root finding': "bisection, Newton's method, secant method",
@@ -2423,7 +2423,7 @@ const courses = {
     answer: "It doesn't quite. The operating system switches each core between programs many times a second, so fast that they all seem to run together.",
     prerequisites: ['Computer architecture', 'Data structures'],
     chapters: {
-      'Why operating systems?': '',
+      'One computer, many programs': 'operating system, batch processing, time-sharing, multitasking',
       'Processes': 'process, system call, kernel mode, context switch, kernel (Linux kernel), starting up (booting)',
       'CPU scheduling': 'scheduler, round-robin, time slice, priority, starvation',
       'Threads': 'thread, race condition, thread pool, multithreading',
@@ -2446,7 +2446,7 @@ const courses = {
     answer: 'Air scatters blue light much more than red. By day, scattered blue reaches you from everywhere. At sunset the light crosses so much air that mostly red is left.',
     prerequisites: ['Electromagnetism', 'Waves'],
     chapters: {
-      'Why optics?': '',
+      'What is light?': 'particle theory of light (corpuscular theory), wave theory of light, geometric optics, camera obscura',
       'Light as rays': 'light ray, shadow, pinhole camera',
       'Reflection and mirrors': 'law of reflection, concave mirror, virtual image',
       'Refraction': "index of refraction, Snell's law, total internal reflection",
@@ -2469,7 +2469,7 @@ const courses = {
     answer: 'Not in time. There are about 2.4 quintillion orders. Even at a billion per second that takes around 77 years, so planners use smarter methods.',
     prerequisites: ['Multivariable calculus', 'Programming'],
     chapters: {
-      'Why optimization?': '',
+      'Finding the best choice': 'optimum, operations research, mathematical programming',
       'Modeling decisions': 'decision variable, objective, argmax (maximizer), feasible region',
       'Convex sets and functions': 'convex set, convex function, local minimum, global minimum',
       'Gradient and momentum methods': 'gradient descent, step size, momentum, line search',
@@ -2491,8 +2491,8 @@ const courses = {
     answer: "Less than twice as fast. The half that can't be split always takes its full time. That's Amdahl's law.",
     prerequisites: ['Algorithms', 'Operating systems'],
     chapters: {
-      'Why parallel computing?': '',
-      'Speedup and scaling limits': "supercomputer (high-performance computing), speedup, Amdahl's law, Gustafson's law",
+      "When one processor isn't enough": 'supercomputer (high-performance computing), power wall, task parallelism, data parallelism',
+      'Speedup and scaling limits': "speedup, Amdahl's law, Gustafson's law",
       'Shared-memory programming': 'OpenMP, parallel region, false sharing, transactional memory',
       'Parallel patterns': 'parallel map, reduction, prefix sum',
       'Parallel sorting and graph algorithms': 'work and span, bitonic sort',
@@ -2512,8 +2512,8 @@ const courses = {
     answer: 'Not always. In 1992, mathematicians found two differently shaped drums that have exactly the same frequencies.',
     prerequisites: ['Fourier analysis', 'Numerical methods', 'Vector calculus'],
     chapters: {
-      'Why partial differential equations?': '',
-      'Boundary and initial conditions': 'partial differential equation, boundary condition, well-posed problem',
+      'One kind of law for heat, sound and light': 'partial differential equation, elliptic equation, parabolic equation, hyperbolic equation',
+      'Boundary and initial conditions': 'boundary condition, well-posed problem',
       'First-order equations and characteristics': 'transport equation, characteristic curve, shock',
       'The heat equation': 'heat equation, diffusion, heat kernel',
       'Separation of variables': 'separation of variables, eigenfunction, Bessel function',
@@ -2535,7 +2535,7 @@ const courses = {
     answer: 'Several minutes for memory, and months for the disk. Fast programs mostly win by waiting less, not by calculating faster.',
     prerequisites: ['Algorithms', 'Systems programming'],
     chapters: {
-      'Why performance engineering?': '',
+      'Making slow programs fast': "premature optimization, Wirth's law (software bloat), performance goal",
       'Measuring time': 'wall-clock time, CPU time, microbenchmark, measurement noise',
       'Finding the bottleneck': 'bottleneck, sampling, hardware counter',
       'Memory access patterns': 'working set, loop tiling, data layout, prefetching',
@@ -2558,11 +2558,11 @@ const courses = {
     answer: 'Its light sensor changes with brightness. The chip reads the sensor as a voltage and turns the lamp on when the value passes a limit you choose.',
     prerequisites: ['Programming'],
     chapters: {
-      'Why physical computing?': '',
+      'Code you can touch': 'sensor, actuator, maker movement',
       'Your first circuit': "voltage, current, resistance, Ohm's law, resistor, breadboard",
       'Microcontrollers': 'microcontroller, pin, Arduino, Raspberry Pi',
       'Lights and buttons': 'LED, digital output, digital input, pull-up resistor, debouncing',
-      'Analog sensors': 'sensor, analog-to-digital converter, calibration',
+      'Analog sensors': 'analog-to-digital converter, calibration',
       'Motors': 'servo motor, pulse-width modulation, motor driver',
       'Sound and displays': 'buzzer, LED matrix',
       'Talking between chips': 'serial communication (UART), USB, I2C, SPI',
@@ -2581,13 +2581,13 @@ const courses = {
     answer: 'The game checks positions only once per step. The bullet is in front of the wall in one step and behind it in the next, so the hit is missed.',
     prerequisites: ['Classical mechanics', 'Dynamical systems', 'Programming'],
     chapters: {
-      'Why physics-based simulation?': '',
+      'Letting physics do the work': 'numerical simulation, physical model, physics engine, plausible simulation',
       'Particles and forces': 'particle system, net force on a particle',
       'Time integration and stability': 'explicit Euler, symplectic Euler, Verlet integration',
       'Mass-spring systems': 'spring stiffness, damping force',
       'Collision detection': 'broad phase, narrow phase, continuous collision detection',
       'Collision response': 'contact normal, restitution, contact impulse',
-      'Rigid bodies': 'rigid body, physics engine, orientation, inertia matrix',
+      'Rigid bodies': 'rigid body, orientation, inertia matrix',
       'Constraints': 'constraint solver, position-based dynamics',
       'Deformable bodies': 'soft body, strain, stress, elastic energy',
       'Cloth and hair': 'cloth simulation, bending force, self-collision',
@@ -2602,10 +2602,10 @@ const courses = {
     answer: "2,491. It's (50 − 3)(50 + 3), which is 50² − 3² = 2,500 − 9.",
     prerequisites: ['Algebra'],
     chapters: {
-      'Why polynomials?': '',
+      'Curves built from powers': 'polynomial, degree of a polynomial, cubic equation',
       'Exponent rules': 'base, product of powers, power of a power, zero exponent',
       'Negative exponents and scientific notation': 'negative exponent, scientific notation, order of magnitude',
-      'Adding and multiplying polynomials': 'polynomial, degree, binomial, difference of squares',
+      'Adding and multiplying polynomials': 'binomial, difference of squares',
       'Polynomial division': 'polynomial long division, synthetic division, remainder theorem',
       'Factoring': 'common factor, trinomial, perfect square trinomial',
       'Solving equations by factoring': 'zero product property, root',
@@ -2625,7 +2625,7 @@ const courses = {
     answer: 'Less likely. The sprinkler already explains the wet lawn. This effect is called explaining away.',
     prerequisites: ['Information theory', 'Machine learning'],
     chapters: {
-      'Why probabilistic graphical models?': '',
+      'Drawing what depends on what': 'graphical model, dependence structure, factored distribution',
       'Bayesian networks': 'Bayesian network, conditional independence, explaining away, d-separation',
       'Markov random fields': 'Markov random field, clique, factor graph',
       'Exact inference': 'variable elimination, junction tree',
@@ -2648,7 +2648,7 @@ const courses = {
     answer: 'Only 23. What matters is the number of pairs, and 23 people make 253 pairs.',
     prerequisites: ['Exponential functions'],
     chapters: {
-      'Why probability?': '',
+      'Luck has rules': 'randomness, problem of points (unfinished game), long-run frequency, degree of belief',
       'Sample spaces and probability rules': 'sample space, event, complement rule, mutually exclusive',
       'Counting principles': 'multiplication principle, counting with repetition',
       'Permutations and combinations': 'factorial, permutation, combination, binomial coefficient, birthday problem (birthday paradox)',
@@ -2671,7 +2671,7 @@ const courses = {
     answer: 'Multiples of both. If you check for 3 first, 15 stops at Fizz. This small puzzle is a well-known job interview question.',
     prerequisites: ['Algebra'],
     chapters: {
-      'Why programming?': '',
+      'Turning ideas into instructions': 'computer program, high-level language, programmer (software developer)',
       'Your first program': 'Python, source code, statement, comment, running a program, code editor (integrated development environment)',
       'Values, variables and types': 'assignment, string, integer division, Boolean, type conversion',
       'Conditions': 'if statement, indentation, comparison, logical operator',
@@ -2694,11 +2694,11 @@ const courses = {
     answer: "Yes, in many languages. A function created inside another one can keep using the outer function's variables. That combination is called a closure.",
     prerequisites: ['Data structures'],
     chapters: {
-      'Why programming languages?': '',
+      'So many languages': 'programming paradigm, imperative programming, expressiveness, syntax, semantics',
       'Building a small interpreter': 'interpreter, abstract syntax tree, evaluation, macro (metaprogramming), domain-specific language',
       'Names and scope': 'lexical scope, binding, shadowing',
       'Functions and closures': 'first-class function, closure, higher-order function',
-      'Functional programming': 'pure function, tail recursion (tail call), immutability (immutable data), map and fold, pattern matching, programming paradigm, imperative programming, currying',
+      'Functional programming': 'pure function, tail recursion (tail call), immutability (immutable data), map and fold, pattern matching, currying',
       'Logic programming': 'Prolog, unification, backtracking, declarative programming',
       'Types and type checking': 'type system, static typing, dynamic typing, type checker, enumerated type (enum)',
       'Type inference and generics': 'type inference, generic type',
@@ -2717,7 +2717,7 @@ const courses = {
     answer: 'No. Measuring gives only one result. Quantum algorithms arrange interference so that wrong answers cancel out and right ones become likely.',
     prerequisites: ['Linear algebra', 'Number theory', 'Probability', 'Programming'],
     chapters: {
-      'Why quantum computing?': '',
+      'A new kind of computer': 'quantum computer, quantum simulation, quantum advantage (quantum supremacy)',
       'Qubits, superposition and measurement': 'qubit, superposition, probability amplitude, Bloch sphere',
       'Quantum gates and circuits': 'quantum gate, unitary matrix, Hadamard gate, quantum circuit',
       'Multiple qubits and entanglement': 'tensor product, entanglement, Bell state, CNOT gate',
@@ -2740,7 +2740,7 @@ const courses = {
     answer: 'Yes. Reading an unknown quantum state changes it. If they compare a small part of the key, a listener shows up as extra errors.',
     prerequisites: ['Information theory', 'Quantum computing'],
     chapters: {
-      'Why quantum information?': '',
+      'What a particle can tell us': 'quantum information, EPR paradox, quantum network',
       'Mixed states': 'mixed state, partial trace, purification',
       'General measurements': 'POVM (positive operator-valued measure), projective measurement',
       'How noise acts': 'Kraus operator, depolarizing channel',
@@ -2751,7 +2751,7 @@ const courses = {
       'Entanglement as a resource': 'Schmidt decomposition, entanglement entropy, entanglement distillation',
       'Bell games': 'CHSH game, nonlocality',
       'Secure keys': 'BB84 protocol, device-independent security, quantum repeater',
-      'Simulating and learning': 'quantum simulation, variational quantum algorithm, quantum machine learning',
+      'Simulating and learning': 'Hamiltonian simulation, variational quantum algorithm, quantum machine learning',
     },
   },
   'Quantum mechanics': {
@@ -2763,8 +2763,8 @@ const courses = {
     answer: "The chance of tunneling falls extremely fast with mass and distance. For an electron and a wall a few atoms thick it's common. For you it's practically zero.",
     prerequisites: ['Continuous probability', 'Fourier analysis', 'Waves'],
     chapters: {
-      'Why quantum mechanics?': '',
-      'Photons': "photon, photoelectric effect, Planck's constant, blackbody radiation",
+      'When classical physics failed': 'blackbody radiation, ultraviolet catastrophe, energy quantum, spectral line',
+      'Photons': "photon, photoelectric effect, Planck's constant",
       'Matter waves': 'de Broglie wavelength, Heisenberg uncertainty principle',
       'The Schrödinger equation': 'wave function, Born rule, Schrödinger equation',
       'Particles in a box': 'stationary state, energy level',
@@ -2772,7 +2772,7 @@ const courses = {
       'The quantum harmonic oscillator': 'ladder operator, zero-point energy',
       'Operators and measurement': 'observable, Hermitian operator, commutator, wave function collapse',
       'Angular momentum and spin': 'spin, spherical harmonic, Pauli exclusion principle',
-      'The hydrogen atom': 'atomic orbital, quantum number, spectral line',
+      'The hydrogen atom': 'atomic orbital, quantum number',
       'Electrons in solids': 'energy band, band gap, semiconductor, doping',
       "Entanglement and Bell's theorem": "entangled state, Bell's inequality, hidden variable",
     },
@@ -2786,7 +2786,7 @@ const courses = {
     answer: 'It turns each visitor into random-looking bits and remembers the longest run of zeros at the start. Long runs are rare, so seeing one means many visitors. HyperLogLog works this way.',
     prerequisites: ['Algorithms', 'Continuous probability'],
     chapters: {
-      'Why randomized algorithms?': '',
+      'Solving problems with coin flips': 'Monte Carlo simulation, probabilistic analysis, random bits, adversarial input',
       'Two kinds of randomized algorithms': 'Las Vegas algorithm, Monte Carlo algorithm, random number generator (pseudorandom number generator), random seed, repeating to reduce errors',
       'Concentration bounds': "Chernoff bound, Hoeffding's inequality, union bound",
       'Balls and bins': 'coupon collector, power of two choices',
@@ -2809,7 +2809,7 @@ const courses = {
     answer: "No, they're equal. One third is 0.333…, and three of those make both 0.999… and 1.",
     prerequisites: ['Arithmetic'],
     chapters: {
-      'Why rational numbers?': '',
+      'Numbers between whole numbers': 'fraction, rational number, unit fraction (Egyptian fraction)',
       'Understanding fractions': 'numerator, denominator, equivalent fraction, simplest form',
       'Multiplying and dividing fractions': 'reciprocal, fraction of a number',
       'Adding and subtracting fractions': 'common denominator, unlike fractions',
@@ -2831,7 +2831,7 @@ const courses = {
     answer: "Yes. Weierstrass presented one in 1872: it's continuous everywhere, but it has a slope nowhere.",
     prerequisites: ['Discrete mathematics', 'Infinite series'],
     chapters: {
-      'Why real analysis?': '',
+      'When calculus needed proof': 'mathematical rigor, Weierstrass function (nowhere differentiable function), arithmetization of analysis',
       'The real numbers': 'transcendental number, completeness, supremum, infimum, Archimedean property',
       'Convergence of sequences': 'epsilon-N definition, Cauchy sequence, subsequence, Bolzano-Weierstrass theorem',
       'Open, closed and compact sets': 'open set, closed set, compact set, Heine-Borel theorem',
@@ -2854,7 +2854,7 @@ const courses = {
     answer: 'Both. Always sticking may miss a better one, and always exploring wastes plays. Balancing the two is a central problem of the field.',
     prerequisites: ['Deep learning'],
     chapters: {
-      'Why reinforcement learning?': '',
+      'Learning by trial and error': 'reinforcement learning, delayed reward, credit assignment problem',
       'Bandits and exploration': 'multi-armed bandit, regret, epsilon-greedy, upper confidence bound',
       'Markov decision processes': 'Markov decision process, reward, policy, discount factor, value function',
       'Planning with a known model': 'Bellman equation, value iteration, policy iteration',
@@ -2877,7 +2877,7 @@ const courses = {
     answer: 'Light bounces off the sofa, picks up its color and lands on the wall. Renderers have to follow such bounces to look real.',
     prerequisites: ['Computer graphics', 'Continuous probability'],
     chapters: {
-      'Why rendering?': '',
+      'Images that fool the eye': 'rendering, photorealism, offline rendering, real-time rendering',
       'Measuring light': 'radiance, irradiance, solid angle',
       'Surfaces and reflection': 'BRDF, microfacet model, Fresnel effect',
       'The rendering equation': 'rendering equation, global illumination',
@@ -2900,12 +2900,12 @@ const courses = {
     answer: 'Yes. A pair of well-shaped legs can stroll down a gentle slope, powered only by gravity. People save energy in a similar way.',
     prerequisites: ['Robotics'],
     chapters: {
-      'Why robot locomotion?': '',
+      'Robots on the move': 'locomotion, mobile robot, legged robot, rough terrain',
       'Rolling': 'differential drive, nonholonomic constraint, bicycle model, self-driving car (autonomous vehicle)',
       'Staying upright': 'inverted pendulum, cart-pole',
       'Fewer motors than joints': 'underactuation (underactuated robot), energy shaping',
       'Walking': 'gait, passive walker, zero moment point',
-      'Running and hopping': 'legged robot, spring-loaded inverted pendulum, flight phase',
+      'Running and hopping': 'spring-loaded inverted pendulum, flight phase',
       'Planning a movement': 'trajectory optimization, contact planning',
       'Recovering from a push': 'region of attraction, capture point',
       'Learning to walk': 'locomotion policy, domain randomization',
@@ -2923,7 +2923,7 @@ const courses = {
     answer: 'Chess has clear rules and exact positions. A towel bends in endless ways, hides parts of itself and reacts to every touch.',
     prerequisites: ['Algorithms', 'Continuous probability', 'Control theory'],
     chapters: {
-      'Why robotics?': '',
+      'From factory arms to Mars rovers': "robot, industrial robot, autonomy, sense-plan-act, Moravec's paradox",
       'Configuration space': 'configuration space, joint, workspace of a robot',
       'Frames and rotations': 'coordinate frame, homogeneous transformation, roll-pitch-yaw angles',
       'Forward kinematics': 'forward kinematics, link chain',
@@ -2946,7 +2946,7 @@ const courses = {
     answer: "A circle is equally wide in every direction, so a round cover can't fall through its own hole. A square one can, because its diagonal is longer than its side.",
     prerequisites: ['Rational numbers'],
     chapters: {
-      'Why shapes?': '',
+      'Shapes all around us': 'two-dimensional shape (flat shape), three-dimensional shape (solid shape), polygon, side',
       'Lines and angles': 'parallel, perpendicular, right angle, acute, obtuse, degree, protractor',
       'Triangles': 'equilateral, isosceles, scalene, angle sum of a triangle',
       'Quadrilaterals and other polygons': 'parallelogram, trapezoid, rhombus, regular polygon',
@@ -2969,7 +2969,7 @@ const courses = {
     answer: 'They measure the noise and play its mirror image. Where one wave pushes, the other pulls, and the two nearly cancel.',
     prerequisites: ['Continuous probability', 'Fourier analysis', 'Programming'],
     chapters: {
-      'Why signal processing?': '',
+      'Signals everywhere': 'signal, digital signal processing, noise in a signal',
       'Signals and systems': 'discrete-time signal, unit impulse, periodic signal',
       'Linear time-invariant systems': 'linear system, time invariance, causal system',
       'Quantization and sample rates': 'quantization, bit depth, resampling, oversampling',
@@ -2991,7 +2991,7 @@ const courses = {
     answer: "Often not. New people need training and more coordination, so the project can get even later. This is known as Brooks's law.",
     prerequisites: ['Programming'],
     chapters: {
-      'Why software engineering?': '',
+      'When programs outgrow one person': 'software crisis, software life cycle, software quality',
       'Requirements and domain modeling': 'requirement, user story, domain model, class diagram (UML), model-driven engineering',
       'Teams and development processes': "waterfall model, agile, Scrum, Kanban, sprint, estimation, Brooks's law (mythical man-month)",
       'Version control': 'version control (source control), Git, repository, commit, branch, merge conflict, pull request',
@@ -3014,7 +3014,7 @@ const courses = {
     answer: 'If the site pastes your text into its query, the database may run it. Parameterized queries keep data and commands apart.',
     prerequisites: ['Cybersecurity', 'Systems programming', 'Web services'],
     chapters: {
-      'Why software security?': '',
+      'Small bugs, big break-ins': 'exploit, security bug, untrusted input',
       'Memory safety attacks': 'buffer overflow, buffer over-read (Heartbleed), use-after-free, return-oriented programming',
       'Defenses against memory attacks': 'stack canary, address space layout randomization, memory-safe language',
       'Injection attacks': 'SQL injection, command injection, path traversal, insecure deserialization, parameterized query (prepared statement)',
@@ -3036,7 +3036,7 @@ const courses = {
     answer: "The versions share whatever didn't change. If the list is stored as a tree, each edit copies only about 20 nodes on the way to the change.",
     prerequisites: ['Algorithms'],
     chapters: {
-      'Why specialized data structures?': '',
+      'Beyond the usual toolbox': 'static data structure, dynamic data structure, update time, query time',
       'Paying a little each time': 'amortized analysis, potential method, accounting method',
       'Trees that adjust themselves': 'splay tree, treap, scapegoat tree',
       'Heaps that merge': 'binomial heap, Fibonacci heap',
@@ -3059,7 +3059,7 @@ const courses = {
     answer: 'The sounds are nearly the same, and there are no gaps between spoken words. A recognizer needs a language model to pick the likely sentence.',
     prerequisites: ['Audio processing', 'Natural language processing'],
     chapters: {
-      'Why speech processing?': '',
+      'Talking to machines': 'speech signal, speech technology, digit recognizer (Audrey)',
       'How speech is produced': 'vocal cords, vocal tract, formant, fundamental frequency',
       'The sounds of language': 'phoneme, phonology, International Phonetic Alphabet, prosody',
       'Speech features': 'mel scale, MFCC, mel spectrogram',
@@ -3082,7 +3082,7 @@ const courses = {
     answer: 'Left join customers to orders and keep the rows where the order is missing.',
     prerequisites: ['Programming'],
     chapters: {
-      'Why SQL?': '',
+      'Asking a database questions': 'database, database query, relational database, declarative language',
       'Tables and the relational model': 'relation, primary key, foreign key',
       'Selecting and filtering rows': 'SELECT, WHERE, ORDER BY, NULL',
       'Grouping and summarizing': 'GROUP BY, HAVING, aggregate function',
@@ -3105,7 +3105,7 @@ const courses = {
     answer: "It could, but spread-out arrangements outnumber that one so hugely that you'd wait far longer than the age of the universe.",
     prerequisites: ['Continuous probability', 'Programming', 'Thermodynamics'],
     chapters: {
-      'Why statistical mechanics?': '',
+      'Simple laws from countless particles': 'atomic hypothesis, many-body system, thermodynamic limit',
       'Counting states': "microstate, macrostate, Boltzmann's entropy formula",
       'Isolated systems': 'microcanonical ensemble, equal probability of states',
       'The Boltzmann distribution': 'canonical ensemble, Boltzmann distribution',
@@ -3128,7 +3128,7 @@ const courses = {
     answer: "More women applied to the departments that reject most people. Leaving out the department flips the picture. That's Simpson's paradox.",
     prerequisites: ['Programming', 'Statistics'],
     chapters: {
-      'Why statistical modeling?': '',
+      'Wrong but useful models': 'statistical model, response variable, regression to the mean, signal and noise',
       'Multiple regression': "predictor, dummy variable, design matrix, interaction term, Simpson's paradox",
       'Checking and choosing models': 'residual plot, quantile-quantile plot (QQ plot), multicollinearity, AIC',
       'Generalized linear models': 'link function, logistic regression, Poisson regression, Wald test, saturated model, deviance',
@@ -3151,7 +3151,7 @@ const courses = {
     answer: "Surprisingly, no. Shrinking all three a little toward a common point gives a smaller total error on average. That's Stein's paradox.",
     prerequisites: ['Continuous probability', 'Real analysis', 'Statistics'],
     chapters: {
-      'Why statistical theory?': '',
+      'What makes a method good?': 'frequentist statistics, parametric model, nonparametric model, identifiability',
       'Convergence of random variables': "convergence in probability, convergence in distribution, delta method, Slutsky's theorem",
       'Exponential families': 'exponential family, natural parameter, conjugate prior',
       'Sufficient statistics': 'sufficient statistic, complete statistic, Rao-Blackwell theorem',
@@ -3174,7 +3174,7 @@ const courses = {
     answer: 'Possibly. A fair coin gives 60 or more heads only about 3% of the time. A hypothesis test tells you how to weigh that.',
     prerequisites: ['Data literacy', 'Probability'],
     chapters: {
-      'Why statistics?': '',
+      'Learning about everyone from a few': 'descriptive statistics, inferential statistics (statistical inference), population parameter, variability',
       'Designing studies': 'level of measurement, random sampling, stratified sampling, control group, observational study, confounding, sampling bias',
       'Sampling distributions': 'sampling distribution, standard error',
       'Estimation and maximum likelihood': "estimator, biased estimator, sample variance (Bessel's correction), maximum likelihood",
@@ -3197,7 +3197,7 @@ const courses = {
     answer: 'The walker will, sooner or later. The astronaut gets back only about one time in three. Pólya proved that three dimensions leave too much room to get lost.',
     prerequisites: ['Continuous probability', 'Differential equations'],
     chapters: {
-      'Why stochastic processes?': '',
+      'Randomness that unfolds over time': 'stochastic process, sample path, Markov property',
       'Random walks': "random walk, recurrent walk, gambler's ruin",
       'Long-run behavior of Markov chains': 'stationary distribution, ergodic chain, mixing time, detailed balance',
       'Poisson processes': 'Poisson process, arrival rate, waiting time',
@@ -3220,7 +3220,7 @@ const courses = {
     answer: "C doesn't check. The program reads whatever comes next in memory, which might be garbage or a secret. The Heartbleed bug leaked private data this way.",
     prerequisites: ['Command line', 'Computer networks', 'Operating systems'],
     chapters: {
-      'Why systems programming?': '',
+      'Close to the machine': 'system software, low-level language, portability',
       'The C language': 'C, header file, struct, bitwise operation (bit manipulation), undefined behavior',
       'Pointers and memory layout': 'dereferencing, pointer arithmetic, stack memory, heap memory, endianness (big-endian and little-endian)',
       'Managing memory': 'malloc and free, memory leak, dangling pointer, segmentation fault',
@@ -3243,7 +3243,7 @@ const courses = {
     answer: 'A bank shows you every payment and can undo mistakes. A vote must stay secret even from the people who count it, so errors and fraud are much harder to notice and fix.',
     prerequisites: ['Computer ethics'],
     chapters: {
-      'Why technology policy?': '',
+      'Who sets the rules for technology?': 'regulation, public interest, lobbying, industry self-regulation',
       'Who runs the internet?': 'internet governance, open standard, request for comments (RFC), domain registry',
       'Net neutrality': 'net neutrality, internet provider, paid priority',
       'Speech on platforms': 'platform liability, takedown request, age verification',
@@ -3266,7 +3266,7 @@ const courses = {
     answer: 'No. If you could, you could also write a program that asks about itself and then does the opposite. Turing proved in 1936 that this is impossible.',
     prerequisites: ['Algorithms'],
     chapters: {
-      'Why theory of computation?': '',
+      "What can't a computer do?": 'model of computation, computability, decision problem',
       'Finite automata': 'deterministic finite automaton, nondeterministic finite automaton',
       'Regular languages': 'formal language, regular language, pumping lemma',
       'Grammars and pushdown automata': 'context-free grammar, parse tree, pushdown automaton, Chomsky hierarchy',
@@ -3288,7 +3288,7 @@ const courses = {
     answer: 'No, it warms it up. A fridge only moves heat from its inside to its back, and its motor adds more heat along the way.',
     prerequisites: ['Classical mechanics', 'Integral calculus'],
     chapters: {
-      'Why thermodynamics?': '',
+      'From steam engines to climate': 'thermodynamic system, surroundings, state variable, perpetual motion machine',
       'Temperature and heat': 'temperature, thermal equilibrium, heat capacity, thermal expansion',
       'Heat transfer': 'conduction, convection, thermal radiation',
       'Phase changes': 'latent heat, phase diagram',
@@ -3311,7 +3311,7 @@ const courses = {
     answer: 'Each has exactly one hole. If the mug were soft clay, you could reshape it into a doughnut without cutting or gluing.',
     prerequisites: ['Abstract algebra', 'Real analysis'],
     chapters: {
-      'Why topology?': '',
+      'Shapes made of rubber': 'rubber-sheet geometry, continuous deformation, Poincaré conjecture',
       'Topological spaces': 'topology on a set, neighborhood, basis of a topology',
       'Continuous maps': 'homeomorphism, topological invariant',
       'Connected spaces': 'connected space, path-connected space',
@@ -3334,7 +3334,7 @@ const courses = {
     answer: 'Stand a known distance away and measure the angle up to the top. The height is the distance times the tangent of that angle, plus the height of your eyes.',
     prerequisites: ['Functions', 'Geometry'],
     chapters: {
-      'Why trigonometry?': '',
+      "Measuring what you can't reach": 'indirect measurement, angle of elevation, surveying, chord table',
       'Angles and radians': 'radian, arc length, coterminal angles, sector area',
       'Right triangle ratios': 'sine, cosine, tangent, SOH-CAH-TOA',
       'The unit circle': 'unit circle, reference angle, special angles',
@@ -3357,7 +3357,7 @@ const courses = {
     answer: 'Only drop, repeat or reorder them. The type alone tells you that, without reading the code.',
     prerequisites: ['Mathematical logic', 'Programming languages'],
     chapters: {
-      'Why type theory?': '',
+      'Ruling out nonsense': 'theory of types, well-typed program, foundations of mathematics',
       'The lambda calculus': 'lambda abstraction, beta reduction, Church numeral',
       'Operational semantics': 'operational semantics, reduction step, evaluation order',
       'Simple types': 'simply typed lambda calculus, typing judgment',
@@ -3380,8 +3380,8 @@ const courses = {
     answer: 'Often, yes. Each microphone hears a different mix, and the computer looks for the two signals that depend on each other the least. Those are usually the two voices.',
     prerequisites: ['Machine learning'],
     chapters: {
-      'Why unsupervised learning?': '',
-      'Groups around centers': 'unsupervised learning, k-means, cluster center, elbow method, silhouette score',
+      'Patterns nobody pointed out': 'unsupervised learning, unlabeled data, clustering, dimensionality reduction',
+      'Groups around centers': 'k-means, cluster center, elbow method, silhouette score',
       'Trees of groups': 'hierarchical clustering, dendrogram, linkage between groups',
       'Groups of any shape': 'density-based clustering (DBSCAN), core point, noise point',
       'Groups that overlap': 'Gaussian mixture model, soft clustering',
@@ -3403,7 +3403,7 @@ const courses = {
     answer: "No. That's the hairy ball theorem. It also means that at any moment there's a place on Earth with no horizontal wind.",
     prerequisites: ['Multivariable calculus'],
     chapters: {
-      'Why vector calculus?': '',
+      'The mathematics of flows': 'scalar field, del operator (nabla), field line',
       'Vector functions and motion': 'vector-valued function, velocity vector, acceleration vector',
       'Arc length and curvature': 'arc length parameter, curvature, unit tangent vector',
       'Vector fields, divergence and curl': 'vector field, divergence, curl',
@@ -3425,7 +3425,7 @@ const courses = {
     answer: "Their eyes see movement that their inner ear doesn't feel. Short delays, high frame rates and moving by teleporting all help.",
     prerequisites: ['Computer graphics', 'Human-computer interaction'],
     chapters: {
-      'Why virtual reality?': '',
+      'Being somewhere else': 'virtual reality, stereoscope, immersion, presence',
       'How we see depth': 'binocular vision, parallax, depth cue',
       'Headsets': 'head-mounted display, field of view, foveated rendering',
       'Drawing for two eyes': 'stereo rendering, interpupillary distance',
@@ -3436,7 +3436,7 @@ const courses = {
       'Sound around you': 'head-related transfer function, room acoustics',
       'Augmented reality': 'augmented reality, passthrough video, spatial anchor',
       'Sharing virtual spaces': 'avatar, social presence, metaverse',
-      'Designing experiences': 'immersion, presence, safety boundary',
+      'Designing experiences': 'safety boundary',
     },
   },
   'Waves': {
@@ -3448,7 +3448,7 @@ const courses = {
     answer: "It's the Doppler effect. Coming toward you, the siren squeezes its sound waves together. Moving away, it stretches them, and longer waves sound lower.",
     prerequisites: ['Classical mechanics', 'Differential equations', 'Multivariable calculus'],
     chapters: {
-      'Why waves?': '',
+      'Patterns that travel': 'wave, medium, traveling disturbance',
       'Coupled oscillators': 'coupled oscillators, normal mode, beats',
       'Traveling waves and the wave equation': 'wavelength, wave speed, transverse wave, longitudinal wave, wave equation',
       'Energy carried by waves': 'intensity, inverse-square law',
@@ -3469,7 +3469,7 @@ const courses = {
     answer: "Your browser looks up the site's address, asks its server for the page, and turns the HTML, CSS and JavaScript it gets back into what you see.",
     prerequisites: ['Programming'],
     chapters: {
-      'Why web development?': '',
+      'How the web took over the world': 'World Wide Web, hypertext, front end, back end, web standard',
       'How the web works': 'client, server, URL, request, response',
       'HTML and page structure': 'HTML, markup language, tag, semantic element, form',
       'Styling with CSS': 'CSS, selector, cascade, box model',
@@ -3492,7 +3492,7 @@ const courses = {
     answer: "The app sends the same unique key with both requests, and the server does the work only once. A request that's safe to repeat like this is called idempotent.",
     prerequisites: ['Command line', 'SQL', 'Web development'],
     chapters: {
-      'Why web services?': '',
+      'What happens behind an app': 'web service, server-side code, dynamic page, third-party service',
       'Building a server': 'web server, route, request handler, middleware, status code',
       'Designing APIs': 'API, REST, GraphQL, endpoint, idempotent request, pagination',
       'Checking input and handling errors': 'input validation, error response, logging, rate limiting',
