@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson · One Big Atlas</title>
+<link rel="stylesheet" href="shared/slides.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<!-- Loaded before the page is drawn, so it never shows without its slides. -->
+<script src="shared/courses.js"></script>
+<script src="shared/catalog.js"></script>
+<script src="shared/slides.js"></script>
+<script src="shared/figures.js"></script>
+<script src="shared/lesson-page.js"></script>
+<header>
+  <h1><a id="lesson-course" class="course-brand" href="index.html">
+    <img src="favicon.svg" width="32" height="32" alt="">
+    One Big Atlas
+  </a></h1>
+  <h2 id="lesson-title" class="chapter-title" hidden></h2>
+  <a id="all-chapters" class="chapter-index-link" href="index.html">All courses</a>
+</header>
+<p id="lesson-missing">This lesson couldn’t be shown. <a href="index.html">See all courses</a>.</p>
+<main class="chapter-deck" hidden>
+  <section id="lesson">
+    <div id="story" tabindex="-1"></div>
+    <button class="primary" id="play" aria-controls="scene">Play animation</button>
+  </section>
+  <aside aria-label="Diagram">
+    <div id="scene"></div>
+  </aside>
+</main>
+<footer hidden>
+  <button id="back">Back</button>
+  <a class="previous-chapter" id="previous-chapter" hidden>Previous chapter</a>
+  <button class="primary" id="next">Next</button>
+  <a class="primary" id="next-chapter" hidden>Next chapter</a>
+  <div class="slide-position">
+    <div class="tag" id="progress"></div>
+    <nav aria-label="Slides"></nav>
+  </div>
+</footer>
+<noscript><p>Turn on JavaScript to see the slides.</p></noscript>
+<script>showLesson();</script>
+</html>

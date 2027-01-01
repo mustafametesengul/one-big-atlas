@@ -46,7 +46,12 @@ function showCourse() {
       const text = element('div', '', element('strong', '', title));
       // Only the chapter that a search leads to shows its terms, so new words don't scare anyone.
       if (terms && location.hash === `#chapter-${index + 1}`) text.append(element('p', 'chapter-terms', terms));
-      const item = element('li', 'chapter', number, text);
+      let item = element('li', 'chapter', number, text);
+      if (course.lessons) {
+        const link = element('a', 'chapter', number, text);
+        link.href = lessonUrl(name, title);
+        item = element('li', '', link);
+      }
       item.id = `chapter-${index + 1}`;
       return item;
     }));

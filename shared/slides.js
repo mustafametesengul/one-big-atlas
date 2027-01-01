@@ -290,7 +290,7 @@ function startChapter(lessons) {
       else button.removeAttribute('aria-current');
     });
     back.hidden = step === 0;
-    previousChapter.hidden = !back.hidden;
+    previousChapter.hidden = !back.hidden || !previousChapter.href;
     next.hidden = step === lessons.length-1;
     nextChapter.hidden = !next.hidden;
     if (focus) {

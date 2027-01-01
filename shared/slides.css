@@ -42,7 +42,7 @@ main { padding:40px 0 }
 .course-question h3 { margin:0; font-size:16px; font-weight:600 }
 .course-question p { margin:4px 0 0 }
 .course-index .course-question > p { color:var(--ink) }
-.course-index summary { width:fit-content; margin-top:8px; border-radius:4px; color:var(--blue); cursor:pointer }
+:is(.course-index,#story) summary { width:fit-content; margin-top:8px; border-radius:4px; color:var(--blue); cursor:pointer }
 .course-search { display:block; margin-top:24px }
 .course-search label { display:block; margin-bottom:8px; font-weight:600 }
 .course-search input { width:100%; max-width:44rem; padding:12px 16px; border:1px solid #53617a; border-radius:8px; background:#171f30; color:var(--ink); font:17px/1.4 system-ui,sans-serif }
@@ -78,7 +78,9 @@ main { padding:40px 0 }
 .chapter-number { position:relative; flex:none; grid-row:span 2; display:grid; place-items:center; width:44px; height:44px; border-radius:8px; background:color-mix(in srgb,var(--blue) 14%,transparent); color:var(--blue); font:600 17px ui-monospace,Consolas,monospace }
 .chapter-description { color:var(--muted) }
 .course-index .chapter-terms { margin:2px 0 0; font-size:15px; line-height:1.45 }
-.chapter:target { border-color:var(--blue); background:color-mix(in srgb,var(--blue) 10%,transparent) }
+.chapter-list a.chapter { display:flex; padding-block:10px }
+a.chapter::after { margin-left:auto }
+.chapter-list :is(.chapter:target,:target > .chapter) { border-color:var(--blue); background:color-mix(in srgb,var(--blue) 10%,transparent) }
 .map-dialog { flex-direction:column; width:min(1440px,calc(100% - 24px)); height:min(880px,calc(100dvh - 24px)); max-width:none; max-height:none; padding:0; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink) }
 .map-dialog[open] { display:flex }
 .map-dialog::backdrop { background:#050811c9 }
@@ -130,6 +132,11 @@ main { padding:40px 0 }
 #story { font-size:clamp(16px,1.25vw,17.5px); line-height:1.65 }
 p { margin:16px 0 0 }
 strong { color:var(--ink); font-weight:600 }
+sup { line-height:0 }
+.practice { margin:16px 0 0; padding-left:1.5em }
+.practice li + li { margin-top:14px }
+.practice summary { margin-top:2px }
+.practice details p { margin:2px 0 0; color:var(--muted) }
 button,a.primary,.chapter-index-link,.previous-chapter { cursor:pointer; background:transparent; color:var(--ink); border:1px solid #53617a; border-radius:8px; padding:10px 16px; font:600 15px system-ui }
 .chapter-index-link { grid-area:chapters; justify-self:end; text-decoration:none }
 .previous-chapter { text-decoration:none }
@@ -155,6 +162,8 @@ aside { background:#171f30; border:1px solid var(--line); border-radius:12px; ov
 #scene svg { display:block; width:100% }
 svg text { fill:var(--ink); text-anchor:middle; font-size:14px }
 svg .value { font:bold 23px system-ui; letter-spacing:0 }
+svg .digit { font:bold 34px ui-monospace,Consolas,monospace; letter-spacing:0; text-transform:none }
+svg .big { font:bold 24px ui-monospace,Consolas,monospace; letter-spacing:0; text-transform:none }
 svg .flow { font-size:16px; letter-spacing:0; text-transform:none }
 svg .cell { font:13px ui-monospace,Consolas,monospace; letter-spacing:0; text-transform:none }
 .mouth { transform-origin:0 7px }

@@ -1,7 +1,8 @@
 // Where to find each course, and its icon.
 
-const courseSlug = name => name.toLowerCase().replaceAll(' ', '-');
+const courseSlug = name => name.toLowerCase().replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/-$/, '');
 const courseUrl = name => `course.html?${courseSlug(name)}`;
+const lessonUrl = (name, chapter) => `lesson.html?${courseSlug(name)}/${courseSlug(chapter)}`;
 
 // The sections of the homepage, in order.
 const courseAreas = [
