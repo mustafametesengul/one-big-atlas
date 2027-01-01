@@ -1,7 +1,8 @@
-# Computer Science Atlas
+# One Big Atlas
 
-Courses in computer science and the math and physics behind it, from primary
-school to graduate topics, with a guide to what to learn first.
+Courses from primary school to graduate topics, with a guide to what to learn
+first. The atlas covers computer science and the math and physics behind it, and
+it can grow to other fields.
 
 The [homepage](./index.html) lists every course by area. Its search finds the
 chapter that teaches a term, such as *gradient* or *PCA*.

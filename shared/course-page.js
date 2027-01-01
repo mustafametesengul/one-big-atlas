@@ -22,7 +22,7 @@ function showCourse() {
 
   if (name) {
     const course = courses[name];
-    document.title = `${name} · Course chapters`;
+    document.title = `${name} · One Big Atlas`;
     find('course').append(courseIcon(name));
     find('course-name').textContent = name;
     find('course-useful').textContent = sentence(course.useful);
